@@ -107,7 +107,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtM=n=>n===Infinity||n==null?'—':n>=1000?(n/1000).toLocaleString('fr-CA',{maximumFractionDigits:2})+' km':Math.round(n)+' m';
 const NAME={dij:'Dijkstra',astar:'A*',bf:'Best-first'};
-const ENDPOINTS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const ENDPOINTS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 const HW='^(trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified|residential|living_street)$';
 
 // --- Carte ---
@@ -391,15 +391,22 @@ $('clr').addEventListener('click',()=>{clearDraw();kpis(0,null)});
 async function load(b){
   S.ready=false;clearDraw();
   const bb=`${b.s},${b.w},${b.n},${b.e}`;
-  const q=`[out:json][timeout:30];(way["highway"~"${HW}"](${bb});way["leisure"="park"](${bb});relation["leisure"="park"](${bb});way["natural"="water"](${bb});way["landuse"~"^(grass|recreation_ground|cemetery|forest)$"](${bb}););out body geom;`;
+  // Requête légère : seulement les rues (le fond OpenStreetMap montre déjà les parcs)
+  const q=`[out:json][timeout:25];way["highway"~"${HW}"](${bb});out body geom;`;
   setStatus('Chargement','On télécharge les rues de la zone depuis OpenStreetMap (API Overpass)…');
   let data=null,last='';
-  for(const url of ENDPOINTS){
+  for(const [k,url] of ENDPOINTS.entries()){
     try{
-      const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});
+      setStatus('Chargement',`On télécharge les rues depuis OpenStreetMap (serveur Overpass ${k+1} sur ${ENDPOINTS.length})…`);
+      const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000);
+      const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q),signal:ctl.signal});
+      clearTimeout(tm);
+      const txt=await r.text();
       if(!r.ok)throw new Error('HTTP '+r.status);
-      data=await r.json();break;
-    }catch(e){last=e.message}
+      let j;try{j=JSON.parse(txt)}catch(e){throw new Error('serveur occupé')}
+      if(!j.elements||!j.elements.length){throw new Error(j.remark||'réponse vide')}
+      data=j;break;
+    }catch(e){last=e.name==='AbortError'?'trop long':e.message}
   }
   if(!data){setStatus('Erreur',`Impossible de joindre l’API Overpass (${last}). Vérifie ta connexion Internet, attends un peu, puis réessaie avec « Charger les rues de cette zone ».`,true);return}
   const arcs=buildGraph(data);
@@ -417,7 +424,7 @@ $('ld').addEventListener('click',()=>{
   load({s:bb.getSouth(),w:bb.getWest(),n:bb.getNorth(),e:bb.getEast()});
 });
 kpis(0,null);drawPins();buildCode();
-load({s:45.5100,w:-73.5930,n:45.5320,e:-73.5640});
+load({s:45.5130,w:-73.5880,n:45.5300,e:-73.5660});
 }
 </script>
 </body>
