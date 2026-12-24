@@ -3,1336 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Amine Dahmane — Portfolio</title>
-<meta name="description" content="Amine Dahmane — étudiant en génie logiciel à Montréal. Full-stack et mobile : Next.js, TypeScript, iOS. Recherche un stage pour l'hiver 2027.">
+<title>Amine Dahmane, développeur full-stack et mobile</title>
+<meta name="description" content="Amine Dahmane, étudiant en génie logiciel à Montréal. Full-stack et mobile : Next.js, TypeScript, iOS. Recherche un stage pour l'hiver 2027.">
 <meta name="author" content="Amine Dahmane">
-<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#c0c0c0">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Amine Dahmane — Portfolio">
-<meta property="og:description" content="Étudiant en génie logiciel à Montréal. App iOS sur l'App Store, 216 utilisateurs. Recherche un stage, hiver 2027.">
+<meta property="og:title" content="Amine Dahmane, développeur full-stack et mobile">
+<meta property="og:description" content="Un portfolio en forme de bureau Windows de cybercafé. App iOS sur l'App Store, 216 membres. Recherche un stage, hiver 2027.">
 <meta property="og:url" content="https://dhmprog.github.io/">
-<meta property="og:image" content="https://dhmprog.github.io/assets/dhm-logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://dhmprog.github.io/assets/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/dhm-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Martian+Mono:wght@300;500;800&display=swap">
-<style>
-/* Layout: an editor window — boot screen, file tree, one buffer with a gutter, an interactive character field in the hero, a live demo per project, stack marquee, vim status + command line. */
-:root{
-  --bg:#0d1117; --panel:#131a23; --line:#223040; --fg:#dbe6f0; --dim:#7b8ea3;
-  --accent:#7aa2ff; --accent2:#c792ea; --third:#5fd4b5; --sel:#1d2b45;
-  --f-display:"Martian Mono",ui-monospace,monospace;
-  --f-body:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  color-scheme:dark;
-}
-html[data-palette="nuit"]{--bg:#0d1117;--panel:#131a23;--line:#223040;--fg:#dbe6f0;--dim:#7b8ea3;--accent:#7aa2ff;--accent2:#c792ea;--third:#5fd4b5;--sel:#1d2b45;color-scheme:dark}
-@media (prefers-color-scheme:light){:root:not([data-palette="nuit"]){--bg:#f4f4f1;--panel:#eaeae5;--line:#d6d6cf;--fg:#151515;--dim:#6b6b66;--accent:#e2552a;--accent2:#1f7a64;--third:#b0801a;--sel:#f7d6c6;color-scheme:light}}
-html[data-palette="papier"]{--bg:#f4f4f1;--panel:#eaeae5;--line:#d6d6cf;--fg:#151515;--dim:#6b6b66;--accent:#e2552a;--accent2:#1f7a64;--third:#b0801a;--sel:#f7d6c6;color-scheme:light}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.65 var(--f-body);transition:background .4s,color .4s;overflow:hidden}
-a{color:var(--accent2);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s,color .2s}
-a:hover,a:focus-visible{color:var(--accent);background-size:100% 1px}
-:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
-::selection{background:var(--sel)}
-
-/* boot screen */
-.boot{position:fixed;inset:0;z-index:20;background:var(--bg);padding:2rem 1.2rem;font-size:13px;color:var(--dim);display:flex;flex-direction:column;justify-content:flex-end;transition:transform .7s cubic-bezier(.8,0,.2,1)}
-.boot.out{transform:translateY(-100%)}
-.boot .ok{color:var(--accent2)}
-.boot .bar{height:2px;background:var(--line);margin-top:.8rem;max-width:420px}
-.boot .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
-
-.win{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;height:100%}
-.tabs{grid-column:1/-1;display:flex;border-bottom:1px solid var(--line);background:var(--panel);overflow-x:auto;scrollbar-width:none;position:relative}
-.tabs a{background:none;padding:.55rem 1rem;color:var(--dim);white-space:nowrap;border-right:1px solid var(--line);font-size:12.5px}
-.tabs a.on{color:var(--fg);background:var(--bg)}
-.tabs .ink{position:absolute;top:0;height:2px;background:var(--accent);transition:left .35s cubic-bezier(.7,0,.2,1),width .35s cubic-bezier(.7,0,.2,1)}
-
-.tree{background:var(--panel);border-right:1px solid var(--line);padding:1rem .9rem;overflow:auto;font-size:13px}
-.tree h2{font:500 11px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 .6rem}
-.tree ul{list-style:none;margin:0;padding:0}
-.tree li{padding:.12rem 0}
-.tree ul ul{padding-left:1.1rem;border-left:1px solid var(--line);margin-left:.35rem}
-.tree a{color:var(--fg);display:inline-block;transition:transform .2s,color .2s}
-.tree a:hover{transform:translateX(4px)}
-.tree a.on{color:var(--accent)}
-.tree a.on::before{content:"▸ "}
-.tree .d{color:var(--dim)}
-.who{margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--dim);font-size:12px;display:grid;gap:.25rem}
-.who b{color:var(--fg);font-weight:500}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent2);margin-right:.4rem;animation:ping 2.4s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent2) 60%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
-.clock{font-variant-numeric:tabular-nums}
-
-.buf{overflow:auto;position:relative}
-.buf section{display:grid;grid-template-columns:3.2rem minmax(0,1fr);padding-block:2.2rem .8rem}
-.gut{color:var(--line);text-align:right;padding-right:1rem;user-select:none;font-size:12px;line-height:23px}
-.code{min-width:0;padding-right:1.25rem;max-width:78ch}
-.cm{color:var(--dim)}
-.kw{color:var(--accent)}
-.st{color:var(--accent2)}
-
-/* reveal: resting state is visible; the class only replays an entrance */
-.rv.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
-@keyframes rise{from{transform:translateY(14px);opacity:.15;filter:blur(3px)}to{transform:none;opacity:1;filter:none}}
-
-/* hero */
-.hero .code{position:relative}
-.field{position:absolute;inset:-2.2rem -1.25rem 0 -3.2rem;width:calc(100% + 4.45rem);height:calc(100% + 2.2rem);z-index:0;pointer-events:none}
-.hero .code>*:not(.field){position:relative;z-index:1}
-.hero h1{font:800 clamp(2.4rem,7.5vw,4.9rem)/0.98 var(--f-display);letter-spacing:-.04em;margin:.4rem 0 1rem}
-.hero h1 .l2{color:var(--accent)}
-.ch{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1),color .2s}
-.ch.g{color:var(--third)}
-.hero h1 .ch:hover{transform:translateY(-.12em) rotate(-6deg);color:var(--accent2)}
-.hero .tag{font:300 clamp(1rem,2.2vw,1.2rem)/1.5 var(--f-display);margin:0 0 1.2rem;max-width:46ch}
-.hl{background:linear-gradient(var(--sel),var(--sel)) 0 85%/0 40% no-repeat;transition:background-size 1s cubic-bezier(.7,0,.2,1) .9s}
-.hero.ready .hl{background-size:100% 40%}
-.caret{display:inline-block;width:.6em;height:1.05em;background:var(--accent);vertical-align:-.15em;animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.typed{color:var(--accent2)}
-.rot{display:inline-block;color:var(--accent2);min-width:1ch}
-.facts{display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin:1.4rem 0 .4rem;padding:0;list-style:none;font-size:13px}
-.facts b{font:500 1.7rem var(--f-display);color:var(--fg);display:block;line-height:1.2;font-variant-numeric:tabular-nums}
-.facts li{color:var(--dim)}
-.hint-field{font-size:11.5px;color:var(--dim);margin-top:1rem}
-
-/* marquee */
-.marq{overflow:hidden;border-block:1px solid var(--line);margin:0 0 0 0;padding:.55rem 0;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marq .tr{display:inline-flex;gap:2.2rem;animation:marq 32s linear infinite;padding-right:2.2rem}
-.marq:hover .tr{animation-play-state:paused}
-.marq span{font:300 13px var(--f-display);color:var(--dim)}
-.marq span:nth-child(3n){color:var(--accent)}
-.marq span::before{content:"✱ ";color:var(--line)}
-@keyframes marq{to{transform:translateX(-100%)}}
-
-/* sections */
-h2.sec{font:500 12px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 1.2rem -.3rem;display:inline-block;padding:0 .3rem}
-h2.sec::before{content:"## ";color:var(--accent)}
-h2.sec.yank{animation:yank .9s ease-out}
-@keyframes yank{0%{background:var(--accent);color:var(--bg)}100%{background:transparent}}
-
-/* projects */
-.proj{border-top:1px solid var(--line);padding:1.5rem 0;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:1.4rem;align-items:start;position:relative}
-.proj:first-of-type{border-top:0}
-.proj::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--accent);transition:width .6s cubic-bezier(.7,0,.2,1)}
-.proj:hover::after{width:100%}
-.proj header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem}
-.proj h3{font:500 1.35rem/1.25 var(--f-display);margin:0;letter-spacing:-.02em}
-.proj .path{color:var(--dim);font-size:12px}
-.proj p{margin:.55rem 0}
-.why{border-left:2px solid var(--accent);padding-left:.9rem}
-.why::before{content:"// why: ";color:var(--dim)}
-.stack{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0;padding:0;list-style:none}
-.stack li{font-size:11.5px;padding:.08rem .5rem;border:1px solid var(--line);color:var(--dim);transition:transform .25s cubic-bezier(.3,1.6,.5,1),border-color .2s,color .2s}
-.proj:hover .stack li{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
-.proj:hover .stack li:nth-child(odd){transform:translateY(-2px)}
-.stack li:hover{transform:translateY(-4px) rotate(-3deg)!important;color:var(--fg)}
-.links{display:flex;flex-wrap:wrap;gap:1.2rem;font-size:13px}
-.links a{display:inline-block;transition:transform .2s}
-.links a::before{content:"→ ";display:inline-block;transition:transform .25s}
-.links a:hover::before{transform:translateX(4px)}
-.badge{font-size:11px;color:var(--bg);background:var(--accent);padding:.05rem .45rem;letter-spacing:.06em;text-transform:uppercase;position:relative;overflow:hidden}
-.badge::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,#fff 55%,transparent) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3s infinite}
-@keyframes shine{60%,100%{transform:translateX(100%)}}
-
-/* demos (tilt on hover) */
-.demo{border:1px solid var(--line);background:var(--panel);padding:.8rem;font-size:11.5px;color:var(--dim);transition:transform .2s ease-out,border-color .3s,box-shadow .3s;transform-style:preserve-3d}
-.demo:hover{border-color:var(--accent);box-shadow:0 14px 30px -18px var(--accent)}
-.demo .t{display:flex;justify-content:space-between;margin-bottom:.6rem;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
-.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.seat{aspect-ratio:1;border:1px solid var(--line);transition:background .25s,border-color .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
-.seat.on{background:var(--accent);border-color:var(--accent);transform:scale(.86)}
-.seat.flash{background:var(--fg);transform:scale(1.15)}
-.demo .row{display:flex;justify-content:space-between;margin-top:.55rem;font-variant-numeric:tabular-nums}
-.demo .row b{color:var(--fg);font-weight:500}
-.full{color:var(--accent)}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.tile{aspect-ratio:1;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;color:var(--dim);transition:transform .15s,background .3s,color .3s;cursor:pointer;user-select:none}
-.tile.press{transform:scale(.84);background:var(--accent2);color:var(--bg)}
-.req{margin-top:.55rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--accent2)}
-.flight svg{display:block;width:100%;height:auto}
-.flight .arc{stroke-dasharray:4 5;animation:dash 1.4s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-18}}
-
-/* log */
-.log{list-style:none;margin:0;padding:0 0 0 1rem;display:grid;gap:1rem;position:relative}
-.log::before{content:"";position:absolute;left:0;top:.5rem;bottom:.5rem;width:1px;background:var(--line)}
-.log::after{content:"";position:absolute;left:0;top:.5rem;width:1px;height:var(--fill,0%);background:var(--accent);transition:height 1.2s cubic-bezier(.7,0,.2,1)}
-.log li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;position:relative}
-.log li::before{content:"";position:absolute;left:calc(-1rem - 3px);top:.55rem;width:7px;height:7px;background:var(--bg);border:1px solid var(--accent);border-radius:50%}
-.log time{color:var(--accent);font-variant-numeric:tabular-nums}
-.skills{display:grid;gap:.7rem}
-.skills>div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem}
-.skills>div>span:first-child{color:var(--dim)}
-.chips{display:flex;flex-wrap:wrap;gap:.3rem .9rem}
-.chips span{display:inline-block;cursor:default;transition:color .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
-.chips span:hover{color:var(--accent);transform:translateY(-3px) scale(1.06)}
-.contact dl{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:.45rem 1rem;margin:0}
-.contact dt{color:var(--dim)}
-.contact dd{margin:0;overflow-wrap:anywhere}
-.copy{font:inherit;font-size:11px;background:none;border:1px solid var(--line);color:var(--dim);padding:0 .45rem;margin-left:.5rem;cursor:pointer;transition:all .2s}
-.copy:hover{color:var(--accent);border-color:var(--accent)}
-.eof{color:var(--line);padding:2rem 0 4rem}
-.big{font:800 clamp(2rem,9vw,6rem)/1 var(--f-display);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--line);margin:1rem 0 0;white-space:nowrap;transition:color .5s}
-.big:hover{color:var(--accent)}
-
-/* status + command line */
-.status{grid-column:1/-1;display:flex;align-items:stretch;font-size:12px;background:var(--panel);border-top:1px solid var(--line);position:relative}
-.mode{background:var(--accent);color:var(--bg);font-weight:600;padding:.3rem .8rem;letter-spacing:.06em;min-width:6.6rem;text-align:center;transition:background .25s}
-.mode[data-m="VISUAL"]{background:var(--accent2)}
-.mode[data-m="COMMAND"]{background:var(--third)}
-.status .f,.status .r{padding:.3rem .8rem;color:var(--dim)}
-.status .f{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.status .r{border-left:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
-.prog{position:absolute;left:0;bottom:0;height:2px;background:var(--accent)}
-.cmd{grid-column:1/-1;display:flex;gap:.6rem;align-items:center;background:var(--bg);padding:.25rem .8rem calc(.25rem + env(safe-area-inset-bottom,0px));font-size:12.5px;min-height:1.9rem}
-.cmd input{flex:1;min-width:0;background:none;border:0;color:var(--fg);font:inherit;outline:none}
-.cmd .hint{color:var(--dim);white-space:nowrap}
-.cmd .hint kbd{font:inherit;color:var(--accent)}
-.themes{display:flex;gap:.3rem}
-.themes button{font:inherit;font-size:11px;background:none;border:1px solid var(--line);color:var(--dim);padding:0 .5rem;cursor:pointer;transition:all .2s}
-.themes button[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
-
-/* fx layers */
-#fx{position:fixed;inset:0;pointer-events:none;z-index:12}
-.cur{position:fixed;left:0;top:0;width:10px;height:18px;background:var(--accent);mix-blend-mode:difference;pointer-events:none;z-index:14;transition:width .2s,height .2s,border-radius .2s;opacity:0}
-.cur.big{width:34px;height:34px;border-radius:50%}
-#rain{position:fixed;inset:0;z-index:16;pointer-events:none;opacity:0;transition:opacity .4s}
-#rain.on{opacity:1}
-
-@media (hover:hover) and (pointer:fine){.cur{opacity:1} body,a,button,.tile{cursor:none}}
-@media (max-width:820px){.proj{grid-template-columns:minmax(0,1fr)} .demo{max-width:300px}}
-@media (max-width:760px){
-  .win{grid-template-columns:minmax(0,1fr)}
-  .tree{display:none}
-  .buf section{grid-template-columns:2rem minmax(0,1fr)}
-  .gut{padding-right:.5rem}
-  .code{padding-right:1rem}
-  .field{inset:-2.2rem -1rem 0 -2rem;width:calc(100% + 3rem)}
-  .log li,.skills>div,.contact dl{grid-template-columns:minmax(0,1fr);gap:.1rem}
-  .contact dt{margin-top:.5rem}
-  .cmd .hint{display:none}
-  .status .r.lc{display:none}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important} .boot{display:none} .cur{display:none} body,a,button{cursor:auto}}
-
-/* repo additions */
-[hidden]{display:none!important}
-.tree h2{display:flex;align-items:center;gap:.45rem}
-.logo{border-radius:3px;display:inline-block}
-.tree a.cv{color:var(--accent2)}
-.lang{font:inherit;font-size:11px;background:none;border:1px solid var(--line);color:var(--dim);padding:0 .5rem;cursor:pointer;white-space:nowrap;transition:border-color .2s}
-.lang:hover{border-color:var(--accent)}
-.lang b{font-weight:500}
-.lang b.on{color:var(--accent)}
-.bul{margin:.4rem 0 0;padding-left:1.1rem;color:var(--fg)}
-.bul li{margin:.15rem 0}
-.bul li::marker{content:"→ ";color:var(--accent)}
-.log .stack{margin:.5rem 0 0}
-@media (max-width:480px){.themes button{padding:0 .35rem}}
-.wipe{position:fixed;inset:0;pointer-events:none;background:var(--accent);transform:scaleY(0);z-index:15}
-.wipe.go{animation:wipe .7s cubic-bezier(.7,0,.2,1)}
-@keyframes wipe{0%{transform:scaleY(0);transform-origin:bottom}45%{transform:scaleY(1);transform-origin:bottom}55%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:top}}
-/* cv2 */
-.win.cv{background:var(--bg)}
-#cvLayer{position:fixed;inset:0;pointer-events:none;z-index:13}
-.cvscan{position:fixed;left:0;right:0;height:2px;background:var(--accent2);box-shadow:0 0 18px 4px color-mix(in srgb,var(--accent2) 60%,transparent);animation:cvscan .65s linear forwards}
-@keyframes cvscan{from{top:0}to{top:100%}}
-.cvbox{position:fixed;border:1.5px solid var(--c,var(--accent));animation:cvbox .35s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:var(--d,0s)}
-.cvbox::before,.cvbox::after{content:"";position:absolute;width:10px;height:10px;border:2px solid var(--c,var(--accent))}
-.cvbox::before{left:-4px;top:-4px;border-right:0;border-bottom:0}
-.cvbox::after{right:-4px;bottom:-4px;border-left:0;border-top:0}
-.cvbox span,.cvtrack span{position:absolute;left:-1.5px;bottom:100%;background:var(--c,var(--accent));color:var(--bg);font:600 11px/1.5 var(--f-body);padding:0 .4rem;white-space:nowrap}
-.cvbox.below span{bottom:auto;top:100%}
-@keyframes cvbox{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}
-.cvtrack{position:fixed;left:0;top:0;width:110px;height:130px;border:1.5px dashed var(--accent2);--c:var(--accent2)}
-.cvtrack i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border:1px solid var(--accent2);border-radius:50%}
-/* autocomplétion façon IDE */
-.cmd{position:relative}
-.sug{position:absolute;left:.5rem;bottom:calc(100% + 2.1rem);display:flex;align-items:flex-start;z-index:11;font-size:13px;filter:drop-shadow(0 18px 30px rgb(0 0 0 / .35));animation:sugin .14s ease-out}
-@keyframes sugin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.sug ul{list-style:none;margin:0;padding:3px 0;width:min(430px,calc(100vw - 2rem));max-height:min(300px,45vh);overflow:auto;background:var(--panel);border:1px solid var(--line)}
-.sug li{display:flex;align-items:center;gap:.6rem;padding:.2rem .7rem;cursor:pointer;white-space:nowrap}
-.sug li .ic{flex:none;width:1.25rem;height:1.25rem;display:grid;place-items:center;border:1px solid var(--line);font-size:11px;color:var(--ic,var(--dim))}
-.sug li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--fg)}
-.sug li .nm b{color:var(--accent);font-weight:600}
-.sug li .sg{color:var(--dim);font-size:12px;overflow:hidden;text-overflow:ellipsis;max-width:45%}
-.sug li.on{background:var(--sel)}
-.sug li.on .ic{border-color:var(--ic,var(--accent))}
-.sug .doc{width:min(300px,30vw);margin-left:-1px;background:var(--panel);border:1px solid var(--line);padding:.6rem .8rem;color:var(--fg);font-size:12.5px;line-height:1.55}
-.sug .doc code{display:block;color:var(--accent2);margin-bottom:.35rem;font:inherit;white-space:normal;word-break:break-word}
-.sug .doc .ex{color:var(--dim);margin-top:.45rem}
-.sug .foot{padding:.25rem .7rem;border-top:1px solid var(--line);color:var(--dim);font-size:11px}
-@media (max-width:760px){.sug{left:0;right:0;flex-direction:column;padding-inline:.5rem}.sug ul{width:100%}.sug .doc{width:100%;margin:-1px 0 0}}
-/* thème secret (konami) */
-html[data-palette="arcade"]{--bg:#0b0221;--panel:#140533;--line:#2b1055;--fg:#f5e9ff;--dim:#9a7fc9;--accent:#ff2fd6;--accent2:#22f2ff;--third:#ffe14d;--sel:#3a0f5e;color-scheme:dark}
-/* terminal flottant, QR, cast */
-.term-x{display:none;margin-left:.6rem;background:none;border:0;color:var(--dim);font:inherit;font-size:14px;cursor:pointer;padding:0 .2rem}
-.term-x:hover{color:var(--accent)}
-.term.float{display:block!important;position:fixed;z-index:17;left:50%;top:46%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 2rem));animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}
-.term.float:hover{transform:translate(-50%,-50%)}
-.term.float .term-x{display:inline}
-.term.float pre{min-height:12em;max-height:62vh;overflow:auto}
-@keyframes pop{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1}}
-.term pre .ok{color:var(--accent2)} .term pre .bar{color:var(--accent)} .term pre .hd{background:var(--accent);color:var(--bg)}
-.scrim{position:fixed;inset:0;z-index:16;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(2px);animation:sugin .2s}
-.qrbox{position:fixed;z-index:17;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--panel);border:1px solid var(--line);padding:1.2rem;display:grid;gap:.7rem;justify-items:center;animation:pop .25s cubic-bezier(.2,.9,.3,1.2);font-size:12.5px;color:var(--dim);text-align:center}
-.qrbox canvas{width:min(260px,70vw);height:auto;image-rendering:pixelated;background:#fff;padding:10px}
-.qrbox b{color:var(--fg);font-weight:500}
-.win{transition:transform .7s cubic-bezier(.7,0,.2,1),border-radius .7s,box-shadow .7s}
-.win.casting{transform:scale(.62) translateY(-6%);border-radius:22px;overflow:hidden;box-shadow:0 0 0 14px var(--panel),0 0 0 15px var(--line),0 40px 90px -30px var(--accent)}
-.castfx{position:fixed;left:50%;bottom:9%;transform:translateX(-50%);z-index:17;color:var(--fg);font-size:13px;display:flex;gap:.7rem;align-items:center;white-space:nowrap}
-.castfx i{width:8px;height:8px;border-radius:50%;background:var(--accent2);animation:ping 1.2s infinite}
-.hire{animation:hire 1.6s ease-out 2}
-@keyframes hire{0%{box-shadow:0 0 0 0 var(--accent)}100%{box-shadow:0 0 0 18px transparent}}
-/* terminal du hero */
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2rem,4vw,5rem);align-items:center}
-.term{display:none;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(6px);box-shadow:0 30px 60px -40px var(--accent);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-.term:hover{transform:translateY(-4px)}
-.term-bar{display:flex;align-items:center;gap:6px;padding:.5rem .7rem;border-bottom:1px solid var(--line);font-size:11px;color:var(--dim)}
-.term-bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.term-bar i:first-child{background:var(--accent)}
-.term-bar span{margin-left:auto}
-.term pre{margin:0;padding:1rem 1.1rem 1.2rem;font:clamp(12px,.85vw,15px)/1.7 var(--f-body);white-space:pre-wrap;min-height:20em;color:var(--fg)}
-.term .p{color:var(--accent2)} .term .k{color:var(--accent)} .term .s{color:var(--third)} .term .c{color:var(--dim)}
-.term .cur{position:static;display:inline-block;width:.55em;height:1.1em;background:var(--accent);vertical-align:-.2em;opacity:1;animation:blink 1.1s steps(1) infinite;transform:none;mix-blend-mode:normal}
-@media (min-width:1100px){.hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr)}.term{display:block}.hero h1{font-size:clamp(3rem,7.6vw,10rem)!important}.facts{flex-wrap:nowrap;gap:.6rem clamp(1.2rem,2.6vw,3.5rem)!important}.facts b{font-size:clamp(1.6rem,2.6vw,3.2rem)!important}.hero .tag{font-size:clamp(1rem,1.2vw,1.5rem)!important}}
-/* plein écran 16:9 : le contenu occupe toute la largeur et le hero tout l'écran */
-body{font-size:clamp(14px,.35vw + 8.5px,17px)}
-.code{max-width:none}
-.proj p,.log li>span{max-width:110ch}
-.hero .tag{max-width:52ch}
-@media (min-width:761px){
-  .win{grid-template-columns:clamp(220px,14vw,300px) minmax(0,1fr)}
-  .buf section{padding-inline-end:clamp(1rem,3vw,4rem)}
-  .buf section.hero{min-height:100%;padding-block:0}
-  .hero .code{display:flex;flex-direction:column;justify-content:center;padding-block:2rem}
-  .field{inset:0 calc(-1 * clamp(1rem,3vw,4rem)) 0 -3.2rem;width:auto;height:100%}
-  .hero h1{font-size:clamp(3rem,9.5vw,11rem);line-height:.92}
-  .hero .tag{font-size:clamp(1rem,1.35vw,1.6rem);max-width:52ch}
-  .facts{gap:.6rem clamp(2rem,5vw,6rem);font-size:clamp(13px,.8vw,15px)}
-  .facts b{font-size:clamp(1.7rem,3vw,3.4rem)}
-  .proj{grid-template-columns:minmax(0,1fr) clamp(230px,24vw,380px);gap:clamp(1.4rem,4vw,4rem);padding-block:clamp(1.5rem,3vw,3rem)}
-  .proj h3{font-size:clamp(1.35rem,2vw,2.2rem)}
-  .demo{font-size:clamp(11.5px,.75vw,14px)}
-  .demo .t{font-size:clamp(10.5px,.7vw,13px)}
-  .tile{font-size:clamp(10px,.7vw,13px)}
-  .skills>div,.log li,.contact dl{grid-template-columns:clamp(7.5rem,12vw,12rem) minmax(0,1fr)}
-  .big{font-size:clamp(3rem,12vw,14rem)}
-  .marq span{font-size:clamp(13px,1vw,18px)}
-}
-</style>
+<link rel="preload" href="assets/polices/DHMSans95.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/polices/DHMSans95-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* taille d'un « gros pixel » : toujours un nombre entier de vrais pixels, pour que tout reste net */
+(function(){
+  var h=document.documentElement; h.className='js';
+  window.pixels=function(){
+    var d=window.devicePixelRatio||1, w=innerWidth, vise=w<760?1.62:(w>=1700&&innerHeight>=860?2:1.55);
+    var n=Math.max(1,Math.round(vise*d)); if(n/d<1.3) n++; if(d===1&&n===2&&(w<1600||innerHeight<820)) n=1.5;
+    h.style.setProperty('--p',(n/d)+'px');
+  };
+  pixels(); addEventListener('resize',pixels);
+})();
+</script>
+<link rel="stylesheet" href="assets/css/bureau.css">
 </head>
 <body>
-<div class="boot" id="boot" aria-hidden="true"><div id="bootLog"></div><div class="bar"><i id="bootBar"></i></div></div>
 
-<div class="win">
-  <nav class="tabs" aria-label="Sections" id="tabs">
-    <a href="#readme" data-t="readme" class="on">README.md</a>
-    <a href="#projects" data-t="projects">projects/</a>
-    <a href="#log" data-t="log">log.txt</a>
-    <a href="#stack" data-t="stack">stack.toml</a>
-    <a href="#contact" data-t="contact">contact.sh</a>
-    <span class="ink" id="ink"></span>
+<div id="fond" aria-hidden="true"></div>
+
+<main id="bureau">
+
+  <!-- ==================== le décor du bureau ==================== -->
+  <div id="decor" aria-hidden="true">
+    <i class="ombre-logo"></i>
+    <canvas id="logo3d"></canvas>
+    <img class="comete" src="assets/chrome/comete.webp" alt="" loading="lazy">
+    <img class="etincelle" src="assets/chrome/etincelle.webp" alt="" style="--x:71%;--y:1%;--t:5.6rem;--s:4s;--d:0s">
+    <img class="etincelle" src="assets/chrome/etincelle.webp" alt="" style="--x:51.5%;--y:9%;--t:3.8rem;--s:5s;--d:-1.4s">
+    <img class="etincelle" src="assets/chrome/etincelle.webp" alt="" style="--x:26%;--y:30%;--t:3.2rem;--s:4.6s;--d:-2.6s">
+    <img class="etincelle" src="assets/chrome/etincelle.webp" alt="" style="--x:78%;--y:47%;--t:4.4rem;--s:5.4s;--d:-3.3s">
+    <img class="etincelle" src="assets/chrome/etincelle.webp" alt="" style="--x:91%;--y:20%;--t:3rem;--s:6s;--d:-.8s">
+  </div>
+
+  <!-- ==================== les icônes ==================== -->
+  <nav id="icones" aria-label="Bureau" data-en-aria-label="Desktop">
+    <a class="icone" href="#projets"><img src="assets/icones/dossier.png" alt="" width="32" height="32"><span data-en="My projects">Mes projets</span></a>
+    <a class="icone" href="#journal"><img src="assets/icones/bloc-notes.png" alt="" width="32" height="32"><span data-en="Experience">Expérience</span></a>
+    <a class="icone" href="#systeme"><img src="assets/icones/pc.png" alt="" width="32" height="32"><span data-en="My computer">Poste de travail</span></a>
+    <a class="icone" href="#contact"><img src="assets/icones/msn.png" alt="" width="32" height="32"><span data-en="Write to me">M'écrire</span></a>
+    <a class="icone" href="assets/CV-Amine-Dahmane.pdf" data-en-href="assets/CV-Amine-Dahmane-EN.pdf" target="_blank" rel="noopener"><img src="assets/icones/cv.png" alt="" width="32" height="32"><span data-en="Résumé">Mon CV</span></a>
+    <a class="icone js-seul" href="#affichage"><img src="assets/icones/affichage.png" alt="" width="32" height="32"><span data-en="Wallpapers">Fonds d'écran</span></a>
+    <a class="icone js-seul" href="#paint"><img src="assets/icones/paint.png" alt="" width="32" height="32"><span>Paint</span></a>
+    <a class="icone js-seul" href="#dos"><img src="assets/icones/ms-dos.png" alt="" width="32" height="32"><span data-en="MS-DOS prompt">Invite MS-DOS</span></a>
+    <a class="icone js-seul" href="#ipod"><img src="assets/icones/tapes.png" alt="" width="32" height="32"><span data-en="Music">Musique</span></a>
+    <a class="icone js-seul" href="#serpent"><img src="assets/icones/game-boy.png" alt="" width="32" height="32"><span data-en="Snake">Serpent</span></a>
+    <a class="icone js-seul" href="#autocollants"><img src="assets/icones/autocollants.png" alt="" width="32" height="32"><span data-en="Stickers">Autocollants</span></a>
+    <a class="icone js-seul" href="#corbeille"><img src="assets/icones/trash.png" alt="" width="32" height="32"><span data-en="Recycle bin">Corbeille</span></a>
   </nav>
 
-  <aside class="tree">
-    <h2><img src="assets/dhm-logo.png" alt="" width="14" height="14" class="logo"> ~/amine</h2>
-    <ul>
-      <li><a href="#readme" data-t="readme" class="on">README.md</a></li>
-      <li><span class="d">▾ projects/</span>
-        <ul>
-          <li><a href="#p-heros" data-t="projects">heros-du-terrain</a></li>
-          <li><a href="#p-nest" data-t="projects">nest-deck</a></li>
-          <li><a href="#p-abdian" data-t="projects">abdian</a></li>
-          <li><a href="#p-side" data-t="projects">side-quests</a></li>
-        </ul>
-      </li>
-      <li><a href="#log" data-t="log">log.txt</a></li>
-      <li><a href="#stack" data-t="stack">stack.toml</a></li>
-      <li><a href="#contact" data-t="contact">contact.sh</a></li>
-      <li><a class="cv" href="assets/CV-Amine-Dahmane.pdf" target="_blank" rel="noopener">cv.pdf ↗</a></li>
+  <div id="colles" aria-hidden="true"></div>
+
+  <!-- ==================== Bienvenue ==================== -->
+  <section class="fen bienvenue" id="bienvenue" data-icone="pc" data-titre="Bienvenue" data-titre-en="Welcome" style="--l:45rem">
+    <header class="titre geant"><h1>Amine Dahmane</h1></header>
+    <div class="corps">
+      <p class="accroche" data-en="Software engineering student at ÉTS. I build things people end up actually using, usually because I found the problem cool before I found the solution.">Étudiant en génie logiciel à l'ÉTS. Je construis des trucs que des gens finissent par utiliser pour vrai, souvent parce que je trouvais le problème cool avant de trouver la solution.</p>
+      <p class="cherche"><b data-en="I'm looking for an internship for Winter 2027">Je cherche un stage pour l'hiver 2027</b><span data-en=", in Montréal or remote.">, à Montréal ou à distance.</span></p>
+      <p class="rangee">
+        <a class="bouton principal" href="#projets" data-en="See my projects">Voir mes projets</a>
+        <a class="bouton" href="assets/CV-Amine-Dahmane.pdf" data-en-href="assets/CV-Amine-Dahmane-EN.pdf" target="_blank" rel="noopener" data-en="My résumé (PDF)">Mon CV (PDF)</a>
+        <a class="bouton" href="#contact" data-en="Write to me">M'écrire</a>
+      </p>
+    </div>
+    <ul class="statuts">
+      <li><b>216</b> <span data-en="members on my app">membres sur mon app</span></li>
+      <li><b>1</b> <span data-en="iOS app on the App Store">app iOS sur l'App Store</span></li>
+      <li><b>3</b> <span data-en="projects to open">projets à ouvrir</span></li>
     </ul>
-    <div class="who">
-      <span><span class="dot"></span><b data-i18n="open">ouvert aux stages</b></span>
-      <span><span data-i18n="internship">stage</span> · <span class="session">Hiver 2027</span></span>
-      <span>Montréal · <span class="clock" id="clock">--:--</span></span>
+  </section>
+
+  <!-- ==================== Mes projets ==================== -->
+  <section class="fen" id="projets" data-icone="dossier" style="--l:48rem">
+    <header class="titre"><h2 data-en="My projects">Mes projets</h2></header>
+    <div class="corps creux blanc liste-projets">
+      <a href="#heros"><img src="assets/icones/globe.png" alt="" width="32" height="32"><b>MTL Héros du Terrain</b><span data-en="Web platform and iOS app for a soccer non-profit. In production, 216 members.">Plateforme web et app iOS pour un OBNL de soccer. En production, 216 membres.</span><small>Next.js, TypeScript, iOS</small></a>
+      <a href="#nest"><img src="assets/icones/pc.png" alt="" width="32" height="32"><b>nest-deck</b><span data-en="A self-hosted Stream Deck for a Google Nest Hub or a tablet.">Un Stream Deck auto-hébergé pour Google Nest Hub ou tablette.</span><small>FastAPI, SvelteKit, SSE</small></a>
+      <a href="#abdian"><img src="assets/icones/avion.png" alt="" width="32" height="32"><b>Abdian</b><span data-en="Flight booking web app, team project at ÉTS.">Réservation de vols, projet d'équipe à l'ÉTS.</span><small>PHP, MySQL, Docker</small></a>
+      <a href="#annexes"><img src="assets/icones/game-boy.png" alt="" width="32" height="32"><b data-en="Side quests">Quêtes annexes</b><span data-en="A Minecraft mod and a 2D game with no engine.">Un mod Minecraft et un jeu 2D sans moteur.</span><small>Java</small></a>
     </div>
-  </aside>
+    <ul class="statuts"><li data-en="4 objects">4 objets</li><li><a href="https://github.com/DHMPROG" target="_blank" rel="noopener">github.com/DHMPROG</a></li></ul>
+  </section>
 
-  <main class="buf" id="buf">
-    <section id="readme" class="hero">
-      <div class="gut" aria-hidden="true"></div>
-      <div class="code">
-        <canvas class="field" id="field" aria-hidden="true"></canvas>
-        <div class="hero-grid"><div class="hero-l">
-        <span class="cm"># README.md — <span class="typed" id="typed">booting…</span></span>
-        <h1 id="name" aria-label="Amine Dahmane"><span class="l1">Amine</span><br><span class="l2">Dahmane</span></h1>
-        <p class="tag" data-i18n-html="tag">Étudiant en génie logiciel à l'ÉTS. Je construis <span class="hl">des trucs que des gens finissent par utiliser pour vrai</span>, souvent parce que je trouvais le problème cool avant de trouver la solution.</p>
-        <p><span class="kw">const</span> focus = <span class="st">"</span><span class="rot st" id="rot">full-stack</span><span class="st">"</span>;</p>
-        <ul class="facts">
-          <li><b data-count="216">216</b><span data-i18n="f1">membres sur une app que j'ai livrée</span></li>
-          <li><b data-count="1">1</b><span data-i18n="f2">app iOS sur l'App Store</span></li>
-          <li><b data-count="3">3</b><span data-i18n="f3">projets à ouvrir</span></li>
-        </ul>
-        <p class="hint-field" data-i18n="hint">↖ le fond réagit à ton curseur. clique n'importe où.</p>
+  <!-- ==================== MTL Héros du Terrain ==================== -->
+  <section class="fen page" id="heros" data-icone="ie" style="--l:64rem;--h:49rem">
+    <header class="titre"><h2>MTL Héros du Terrain</h2></header>
+    <div class="adresse"><span data-en="Address">Adresse</span><a class="creux blanc" href="https://mtlherosduterrain.org" target="_blank" rel="noopener">https://mtlherosduterrain.org</a></div>
+    <div class="corps creux blanc defile">
+      <article class="projet terrain">
+        <div class="tete"><h3>MTL Héros du Terrain</h3><p data-en="In production. Private code.">En production. Code privé.</p></div>
+        <div class="deux">
+          <div class="texte">
+            <p data-en="Web platform and iOS app for a community soccer non-profit in Montréal: capacity-limited match sign-ups, QR code check-in, online payments, team chat and real-time match sheets for referees. 216 members, app published on the App Store.">Plateforme web et app iOS pour un OBNL de soccer communautaire à Montréal : inscription aux matchs à places limitées, check-in par QR code, paiements en ligne, chat d'équipe et feuilles de match en temps réel pour les arbitres. 216 membres, app publiée sur l'App Store.</p>
+            <h4 data-en="The interesting problem">Le problème intéressant</h4>
+            <p data-en="30 people tapping &quot;I'm in&quot; for a 20-spot match is a concurrency problem. Spot allocation has to be atomic on the server, never trusted to the client.">30 personnes qui cliquent « Je viens » pour un match à 20 places, c'est un problème de concurrence. L'attribution des places doit être atomique côté serveur, jamais confiée au client.</p>
+            <ul class="techno"><li>Next.js</li><li>TypeScript</li><li>iOS</li><li data-en="payments">paiements</li><li data-en="push notifications">notifications push</li><li>QR check-in</li></ul>
+            <p class="rangee"><a class="bouton principal" href="https://mtlherosduterrain.org" target="_blank" rel="noopener" data-en="Open the site">Ouvrir le site</a><a class="bouton" href="https://apps.apple.com/ca/app/id6779714335" target="_blank" rel="noopener">App Store</a></p>
+          </div>
+          <div class="demo js-seul" id="demo-match"></div>
         </div>
-        <div class="term" id="term">
-          <div class="term-bar"><i></i><i></i><i></i><span>zsh — ~/amine</span><button class="term-x" id="termX" type="button" aria-label="Fermer">×</button></div>
-          <pre id="termOut"></pre>
-        </div></div>
-      </div>
-    </section>
+      </article>
+    </div>
+  </section>
 
-    <div class="marq" aria-hidden="true"><div class="tr" id="marq"></div></div>
-
-    <section id="projects">
-      <div class="gut" aria-hidden="true"></div>
-      <div class="code">
-        <h2 class="sec">projects/</h2>
-
-        <article class="proj rv" id="p-heros">
-          <div>
-            <header><h3 class="scr">MTL Héros du Terrain</h3><span class="badge" data-i18n="prod">en production</span></header>
-            <div class="path">projects/heros-du-terrain · Next.js · iOS · <span data-i18n="private">code privé</span></div>
-            <p data-i18n="p1">Plateforme web et app iOS pour un OBNL de soccer communautaire à Montréal : inscription aux matchs à places limitées, check-in par QR code, paiements en ligne, chat d'équipe et feuilles de match en temps réel pour les arbitres. 216 membres, app publiée sur l'App Store.</p>
-            <p class="why" data-i18n="w1">30 personnes qui cliquent « Je viens » pour un match à 20 places, c'est un problème de concurrence. L'attribution des places doit être atomique côté serveur, jamais confiée au client.</p>
-            <ul class="stack"><li>Next.js</li><li>TypeScript</li><li>iOS</li><li data-i18n="payments">paiements</li><li data-i18n="push">notifications push</li><li>QR check-in</li></ul>
-            <div class="links"><a class="mag" href="https://mtlherosduterrain.org" target="_blank" rel="noopener">live</a><a class="mag" href="https://apps.apple.com/ca/app/id6779714335" target="_blank" rel="noopener">App Store</a></div>
+  <!-- ==================== nest-deck ==================== -->
+  <section class="fen page" id="nest" data-icone="ie" style="--l:64rem;--h:49rem">
+    <header class="titre"><h2>nest-deck</h2></header>
+    <div class="adresse"><span data-en="Address">Adresse</span><a class="creux blanc" href="https://github.com/DHMPROG/nest-deck" target="_blank" rel="noopener">https://github.com/DHMPROG/nest-deck</a></div>
+    <div class="corps creux blanc defile">
+      <article class="projet deck">
+        <div class="tete"><h3>nest-deck</h3><p data-en="Self-hosted, runs on your PC.">Auto-hébergé, tourne sur ton PC.</p></div>
+        <div class="deux">
+          <div class="texte">
+            <p data-en="A self-hosted Stream Deck: turns a Google Nest Hub or a tablet into a touch control surface. Visual editor, live sync over SSE, keyboard macros, OBS and Spotify control, webhooks. Shipped as a Windows .exe.">Un Stream Deck auto-hébergé : transforme un Google Nest Hub ou une tablette en surface de contrôle tactile. Éditeur visuel, synchro en direct par SSE, macros clavier, contrôle d'OBS et Spotify, webhooks. Livré en .exe Windows.</p>
+            <h4 data-en="The interesting problem">Le problème intéressant</h4>
+            <p data-en="The backend runs natively, not in Docker. A Linux container can't press your keys or see your installed apps.">Le backend tourne en natif, pas dans Docker. Un conteneur Linux ne peut pas appuyer sur tes touches ni voir tes applications.</p>
+            <ul class="techno"><li>FastAPI</li><li>SQLModel</li><li>SvelteKit</li><li>Svelte 5</li><li>Tailwind</li><li>SSE</li><li>pychromecast</li><li>pywebview</li></ul>
+            <p class="rangee"><a class="bouton principal" href="https://github.com/DHMPROG/nest-deck" target="_blank" rel="noopener" data-en="See the code">Voir le code</a></p>
           </div>
-          <div class="demo tilt">
-            <div class="t"><span data-i18n="d1">match du samedi</span><span id="sStatus">open</span></div>
-            <div class="seats" id="seats"></div>
-            <div class="row"><span><span data-i18n="req">requêtes</span> <b id="sReq">30</b></span><span><span data-i18n="spots">places</span> <b id="sSpots">20</b>/20</span></div>
-            <div class="row"><span><span data-i18n="wait">attente</span> <b id="sWait">10</b></span><span><span data-i18n="over">surréservé</span> <b>0</b></span></div>
-          </div>
-        </article>
-
-        <article class="proj rv" id="p-nest">
-          <div>
-            <header><h3 class="scr">nest-deck</h3><span class="path" data-i18n="selfhost">auto-hébergé · desktop</span></header>
-            <p data-i18n="p2">Un Stream Deck auto-hébergé : transforme un Google Nest Hub ou une tablette en surface de contrôle tactile. Éditeur visuel, sync live par SSE, macros clavier, contrôle d'OBS et Spotify, webhooks. Livré en .exe Windows.</p>
-            <p class="why" data-i18n="w2">Le backend tourne en natif, pas dans Docker. Un conteneur Linux ne peut pas appuyer sur tes touches ni voir tes applications.</p>
-            <ul class="stack"><li>FastAPI</li><li>SQLModel</li><li>SvelteKit</li><li>Svelte 5</li><li>Tailwind</li><li>SSE</li><li>pychromecast</li><li>pywebview</li></ul>
-            <div class="links"><a class="mag" href="https://github.com/DHMPROG/nest-deck" target="_blank" rel="noopener">source</a></div>
-          </div>
-          <div class="demo tilt">
-            <div class="t"><span>nest hub · casting</span><span data-i18n="tap">tape une tuile</span></div>
-            <div class="tiles" id="tiles"></div>
-            <div class="req" id="req">POST /actions/obs.scene → 200 · 38ms</div>
-          </div>
-        </article>
-
-        <article class="proj rv" id="p-abdian">
-          <div>
-            <header><h3 class="scr">Abdian</h3><span class="path" data-i18n="team">projet d'équipe · ÉTS</span></header>
-            <p data-i18n="p3">Application web de réservation de vols : recherche multicritère, choix du siège sur un plan de cabine, comptes, paiement et génération de billets. PHP MVC fait main, MySQL, Docker et GitHub Actions en CI.</p>
-            <ul class="stack"><li>PHP</li><li>MVC</li><li>MySQL</li><li>Docker</li><li>GitHub Actions</li></ul>
-            <div class="links"><a class="mag" href="https://github.com/DHMPROG/TCH099-Abdian" target="_blank" rel="noopener">source</a></div>
-          </div>
-          <div class="demo tilt flight">
-            <div class="t"><span>YUL → CDG</span><span data-i18n="booked">réservé</span></div>
-            <svg viewBox="0 0 200 90" role="img" aria-label="YUL → CDG">
-              <path id="route" class="arc" d="M14 70 Q100 -10 186 62" fill="none" stroke="var(--dim)" stroke-width="1.2"/>
-              <circle cx="14" cy="70" r="3.5" fill="var(--accent2)"/>
-              <circle cx="186" cy="62" r="3.5" fill="var(--accent)"><animate attributeName="r" values="3.5;6;3.5" dur="2s" repeatCount="indefinite"/></circle>
-              <text x="14" y="86" font-size="9" fill="var(--dim)" text-anchor="middle" font-family="IBM Plex Mono,monospace">YUL</text>
-              <text x="186" y="80" font-size="9" fill="var(--dim)" text-anchor="middle" font-family="IBM Plex Mono,monospace">CDG</text>
-              <g><path d="M-5 -3 L6 0 L-5 3 L-3 0 Z" fill="var(--fg)"/><animateMotion dur="4s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion></g>
-            </svg>
-            <div class="row"><span><span data-i18n="seat">siège</span> <b>14A</b></span><span>CI <b class="full">passing</b></span></div>
-          </div>
-        </article>
-
-        <article class="proj rv" id="p-side">
-          <div>
-            <header><h3 class="scr">side quests</h3><span class="path" data-i18n="fun">pour le fun</span></header>
-            <p data-i18n-html="p4"><span class="kw">PaintCraft</span> : un mod Minecraft, parce que je voulais voir comment le jeu marche en dedans. <span class="kw">2DJavaGame</span> : un jeu 2D en Java Swing pur, sans moteur ni librairie.</p>
-            <ul class="stack"><li>Java</li><li>Minecraft modding</li><li>Swing</li></ul>
-            <div class="links"><a class="mag" href="https://github.com/DHMPROG" target="_blank" rel="noopener">github.com/DHMPROG</a></div>
-          </div>
-          <div class="demo tilt">
-            <div class="t"><span data-i18n="paint">pixel sim · clique pour peindre</span><span id="pTick">tick 0</span></div>
-            <canvas id="paint" width="200" height="120" style="width:100%;height:auto;display:block;image-rendering:pixelated"></canvas>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="log">
-      <div class="gut" aria-hidden="true"></div>
-      <div class="code">
-        <h2 class="sec">log.txt</h2>
-        <ul class="log" id="logList">
-          <li class="rv"><time data-i18n="now">maintenant</time><span><span data-i18n="looking">Recherche un stage en développement logiciel,</span> <span class="session">Hiver 2027</span>. <span data-i18n="where">Montréal ou à distance.</span></span></li>
-          <li class="rv" id="expLoading"><time>…</time><span class="cm" data-i18n="loading">chargement…</span></li>
-          <li class="rv" id="school"><time>ÉTS</time><span data-i18n="school">Baccalauréat en génie logiciel, Montréal.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="stack">
-      <div class="gut" aria-hidden="true"></div>
-      <div class="code">
-        <h2 class="sec">stack.toml</h2>
-        <div class="skills">
-          <div class="rv"><span data-i18n="langs">langages</span><span class="chips"><span>TypeScript</span><span>Python</span><span>Java</span><span>PHP</span><span>Dart</span><span>SQL</span></span></div>
-          <div class="rv" style="--d:.1s"><span>frameworks</span><span class="chips"><span>Next.js</span><span>React</span><span>Svelte / SvelteKit</span><span>Tailwind</span><span>FastAPI</span><span>Flutter</span></span></div>
-          <div class="rv" style="--d:.2s"><span data-i18n="tools">outils</span><span class="chips"><span>Docker</span><span>Git</span><span>GitHub Actions</span><span>MySQL</span><span>SQLite</span><span>App Store Connect</span></span></div>
+          <div class="demo js-seul" id="demo-deck"></div>
         </div>
-      </div>
-    </section>
+      </article>
+    </div>
+  </section>
 
-    <section id="contact" class="contact">
-      <div class="gut" aria-hidden="true"></div>
-      <div class="code">
-        <h2 class="sec">contact.sh</h2>
-        <p class="cm">$ ./contact.sh --best-way email</p>
+  <!-- ==================== Abdian ==================== -->
+  <section class="fen page" id="abdian" data-icone="ie" style="--l:64rem;--h:49rem">
+    <header class="titre"><h2>Abdian</h2></header>
+    <div class="adresse"><span data-en="Address">Adresse</span><a class="creux blanc" href="https://github.com/DHMPROG/TCH099-Abdian" target="_blank" rel="noopener">https://github.com/DHMPROG/TCH099-Abdian</a></div>
+    <div class="corps creux blanc defile">
+      <article class="projet vol">
+        <div class="tete"><h3>Abdian</h3><p data-en="Team project at ÉTS.">Projet d'équipe à l'ÉTS.</p></div>
+        <div class="deux">
+          <div class="texte">
+            <p data-en="Flight booking web app: multi-criteria search, seat selection on a cabin map, accounts, payment and ticket generation. Hand-rolled PHP MVC, MySQL, Docker, and GitHub Actions for CI.">Application web de réservation de vols : recherche multicritère, choix du siège sur un plan de cabine, comptes, paiement et génération de billets. PHP MVC fait main, MySQL, Docker, et GitHub Actions en CI.</p>
+            <ul class="techno"><li>PHP</li><li>MVC</li><li>MySQL</li><li>Docker</li><li>GitHub Actions</li></ul>
+            <p class="rangee"><a class="bouton principal" href="https://github.com/DHMPROG/TCH099-Abdian" target="_blank" rel="noopener" data-en="See the code">Voir le code</a></p>
+          </div>
+          <div class="demo js-seul" id="demo-vol"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== Quêtes annexes ==================== -->
+  <section class="fen page" id="annexes" data-icone="ie" style="--l:44rem">
+    <header class="titre"><h2 data-en="Side quests">Quêtes annexes</h2></header>
+    <div class="adresse"><span data-en="Address">Adresse</span><a class="creux blanc" href="https://github.com/DHMPROG" target="_blank" rel="noopener">https://github.com/DHMPROG</a></div>
+    <div class="corps creux blanc defile">
+      <article class="projet annexe">
+        <div class="tete"><h3 data-en="Side quests">Quêtes annexes</h3><p data-en="Just for fun.">Juste pour le fun.</p></div>
+        <div class="texte">
+          <h4>PaintCraft</h4>
+          <p data-en="A Minecraft mod, because I wanted to see how the game worked inside.">Un mod Minecraft, parce que je voulais voir comment le jeu marche en dedans.</p>
+          <h4>2DJavaGame</h4>
+          <p data-en="A 2D game in plain Java Swing, no engine and no libraries.">Un jeu 2D en Java Swing pur, sans moteur ni librairie.</p>
+          <ul class="techno"><li>Java</li><li>Minecraft modding</li><li>Swing</li></ul>
+          <p class="rangee"><a class="bouton principal" href="https://github.com/DHMPROG" target="_blank" rel="noopener" data-en="My GitHub">Mon GitHub</a><a class="bouton js-seul" href="#serpent" data-en="Play snake">Jouer au serpent</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== Expérience ==================== -->
+  <!-- les expériences viennent de data/experiences.json -->
+  <section class="fen" id="journal" data-icone="bloc-notes" style="--l:52rem;--h:38rem">
+    <header class="titre"><h2 data-en="Experience">Expérience</h2></header>
+    <div class="corps creux blanc defile notes">
+      <h3 data-en="Now">Maintenant</h3>
+      <p data-en="Looking for a software development internship, Winter 2027. Montréal or remote.">Recherche un stage en développement logiciel, hiver 2027. Montréal ou à distance.</p>
+      <div id="experiences"></div>
+      <h3 data-en="Education">Études</h3>
+      <p data-en="B.Eng. in software engineering at ÉTS, Montréal.">Baccalauréat en génie logiciel à l'ÉTS, Montréal.</p>
+      <p class="rangee"><a class="bouton" href="assets/CV-Amine-Dahmane.pdf" data-en-href="assets/CV-Amine-Dahmane-EN.pdf" target="_blank" rel="noopener" data-en="Download my résumé (PDF)">Télécharger mon CV (PDF)</a></p>
+    </div>
+  </section>
+
+  <!-- ==================== Poste de travail (compétences) ==================== -->
+  <section class="fen" id="systeme" data-icone="pc" style="--l:46rem">
+    <header class="titre"><h2 data-en="My computer">Poste de travail</h2></header>
+    <div class="corps proprietes">
+      <div class="machine">
+        <div class="ecran"><img src="assets/icones/pc.png" alt="" width="32" height="32"></div>
         <dl>
-          <dt data-i18n="email">courriel</dt><dd><a href="mailto:aminedahmanepro@gmail.com" id="mail">aminedahmanepro@gmail.com</a><button class="copy" id="copyMail" type="button" data-i18n="copy">copier</button></dd>
-          <dt>cv</dt><dd><a class="mag cv" href="assets/CV-Amine-Dahmane.pdf" target="_blank" rel="noopener" data-i18n="cvlink">télécharger le CV (PDF)</a></dd>
-          <dt>github</dt><dd><a class="mag" href="https://github.com/DHMPROG" target="_blank" rel="noopener">github.com/DHMPROG</a></dd>
-          <dt>linkedin</dt><dd><a class="mag" href="https://www.linkedin.com/in/dahmane" target="_blank" rel="noopener">linkedin.com/in/dahmane</a></dd>
-          <dt data-i18n="based">basé à</dt><dd>Montréal, Canada</dd>
+          <dt data-en="User">Utilisateur</dt><dd>Amine Dahmane</dd>
+          <dt data-en="Studies">Études</dt><dd data-en="Software engineering, ÉTS">Génie logiciel, ÉTS</dd>
+          <dt data-en="Location">Lieu</dt><dd>Montréal, Canada</dd>
+          <dt data-en="Focus">Je fais</dt><dd data-en="Full-stack, mobile, and tools I want to exist">Full-stack, mobile, et des outils qui devraient exister</dd>
         </dl>
-        <p class="big" aria-hidden="true" data-i18n="build">on construit ?</p>
-        <p class="eof">~<br>~<br>~ <span class="cm" data-i18n="eof">fait à la main. pas de framework, pas de tracking. essaie :cv2.detect</span></p>
       </div>
-    </section>
-  </main>
-
-  <div class="status" role="status">
-    <span class="mode" id="mode" data-m="NORMAL">NORMAL</span>
-    <span class="f" id="file">~/amine/README.md</span>
-    <span class="r lc" id="lc">Ln 1, Col 1</span>
-    <span class="r" id="pos">1%</span>
-    <span class="prog" id="prog"></span>
-  </div>
-  <div class="cmd">
-    <div class="sug" id="sug" hidden role="listbox" aria-label="Suggestions"></div>
-    <input id="cmdline" aria-label="Command line" aria-autocomplete="list" aria-controls="sug" placeholder=":theme papier | nuit" autocomplete="off" spellcheck="false">
-    <span class="hint"><kbd>j</kbd>/<kbd>k</kbd> scroll · <kbd>1–5</kbd> jump · <kbd>:</kbd> command</span>
-    <button type="button" class="lang" id="langBtn" aria-label="Switch to English"><b data-l="fr">FR</b> / <b data-l="en">EN</b></button>
-    <div class="themes" role="group" aria-label="Theme">
-      <button type="button" data-p="papier" aria-pressed="false" title="mode clair">☀ papier</button>
-      <button type="button" data-p="nuit" aria-pressed="false" title="mode sombre">☾ nuit</button>
+      <div class="arbre creux blanc">
+        <div><h3><img src="assets/icones/docs.png" alt="" width="27" height="32"><span data-en="Languages">Langages</span></h3><ul><li>TypeScript</li><li>Python</li><li>Java</li><li>PHP</li><li>Dart</li><li>SQL</li></ul></div>
+        <div><h3><img src="assets/icones/globe.png" alt="" width="32" height="32"><span>Frameworks</span></h3><ul><li>Next.js</li><li>React</li><li>Svelte, SvelteKit</li><li>Tailwind</li><li>FastAPI</li><li>Flutter</li></ul></div>
+        <div><h3><img src="assets/icones/ms-dos.png" alt="" width="32" height="32"><span data-en="Tools">Outils</span></h3><ul><li>Docker</li><li>Git</li><li>GitHub Actions</li><li>MySQL</li><li>SQLite</li><li>App Store Connect</li></ul></div>
+      </div>
     </div>
-  </div>
-</div>
-<div class="wipe" id="wipe"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <filter id="cv-canny" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="4"/><feFuncG type="linear" slope="4"/><feFuncB type="linear" slope="4"/></feComponentTransfer></filter>
-  <filter id="cv-sobel" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feConvolveMatrix order="3" kernelMatrix="-1 -2 0 -2 0 2 0 2 1" bias="0.5" preserveAlpha="true"/></filter>
-  <filter id="cv-thresh" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 1"/><feFuncG type="discrete" tableValues="0 1"/><feFuncB type="discrete" tableValues="0 1"/></feComponentTransfer></filter>
-  <filter id="cv-dilate"><feMorphology operator="dilate" radius="1.2"/></filter>
-  <filter id="cv-erode"><feMorphology operator="erode" radius=".6"/></filter>
-  <filter id="cv-pixel" x="0" y="0" width="100%" height="100%"><feFlood x="3" y="3" height="2" width="2"/><feComposite width="8" height="8"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="4"/></filter>
-</svg>
-<div id="cvLayer" aria-hidden="true"></div>
-<canvas id="fx" aria-hidden="true"></canvas>
-<canvas id="rain" aria-hidden="true"></canvas>
-<div class="cur" id="cur" aria-hidden="true"></div>
+  </section>
 
-<script>
-/* ---------- langue (FR / EN) + expériences depuis data/experiences.json ---------- */
-window.I18N = {
-  fr: {
-    open:'ouvert aux stages', internship:'stage', session:'Hiver 2027',
-    tag:"Étudiant en génie logiciel à l'ÉTS. Je construis <span class=\"hl\">des trucs que des gens finissent par utiliser pour vrai</span>, souvent parce que je trouvais le problème cool avant de trouver la solution.",
-    f1:"membres sur une app que j'ai livrée", f2:"app iOS sur l'App Store", f3:'projets à ouvrir',
-    hint:"↖ le fond réagit à ton curseur. clique n'importe où.",
-    prod:'en production', private:'code privé',
-    p1:"Plateforme web et app iOS pour un OBNL de soccer communautaire à Montréal : inscription aux matchs à places limitées, check-in par QR code, paiements en ligne, chat d'équipe et feuilles de match en temps réel pour les arbitres. 216 membres, app publiée sur l'App Store.",
-    w1:"30 personnes qui cliquent « Je viens » pour un match à 20 places, c'est un problème de concurrence. L'attribution des places doit être atomique côté serveur, jamais confiée au client.",
-    payments:'paiements', push:'notifications push',
-    d1:'match du samedi', req:'requêtes', spots:'places', wait:'attente', over:'surréservé',
-    selfhost:'auto-hébergé · desktop',
-    p2:"Un Stream Deck auto-hébergé : transforme un Google Nest Hub ou une tablette en surface de contrôle tactile. Éditeur visuel, sync live par SSE, macros clavier, contrôle d'OBS et Spotify, webhooks. Livré en .exe Windows.",
-    w2:"Le backend tourne en natif, pas dans Docker. Un conteneur Linux ne peut pas appuyer sur tes touches ni voir tes applications.",
-    tap:'tape une tuile', team:"projet d'équipe · ÉTS",
-    p3:"Application web de réservation de vols : recherche multicritère, choix du siège sur un plan de cabine, comptes, paiement et génération de billets. PHP MVC fait main, MySQL, Docker et GitHub Actions en CI.",
-    booked:'réservé', seat:'siège', fun:'pour le fun',
-    p4:'<span class="kw">PaintCraft</span> : un mod Minecraft, parce que je voulais voir comment le jeu marche en dedans. <span class="kw">2DJavaGame</span> : un jeu 2D en Java Swing pur, sans moteur ni librairie.',
-    paint:'pixel sim · clique pour peindre',
-    now:'maintenant', looking:'Recherche un stage en développement logiciel,', where:'Montréal ou à distance.',
-    loading:'chargement…', school:'Baccalauréat en génie logiciel, Montréal.',
-    langs:'langages', tools:'outils',
-    email:'courriel', copy:'copier', copied:'copié ✓', selected:'sélectionné', cvlink:'télécharger le CV (PDF)', based:'basé à',
-    build:'on construit ?', eof:'fait à la main. pas de framework, pas de tracking. essaie :cv2.detect',
-    cv:'assets/CV-Amine-Dahmane.pdf', langBtn:'Switch to English',
-    boot:['monte ~/amine','charge projects/ (3)','connexion à l’App Store','216 membres en ligne','compile personnalite.ts','prêt.'],
-    typed:['salut, recruteur','défile ou appuie sur j','modifié oct 2026'],
-    words:['full-stack','mobile','iOS','des outils qui devraient exister','de vrais utilisateurs','livrer'],
-    full:'complet', openS:'ouvert', quit:'bien essayé. on ne quitte pas un portfolio.', badcmd:'E492: commande inconnue : ', wake:'réveille-toi, recruteur…'
-  },
-  en: {
-    open:'open to internships', internship:'internship', session:'Winter 2027',
-    tag:'Software engineering student at ÉTS. I build <span class="hl">things people end up actually using</span>, usually because I found the problem cool before I found the solution.',
-    f1:'members on an app I shipped', f2:'iOS app on the App Store', f3:'projects worth opening',
-    hint:'↖ the background reacts to your cursor. click anywhere.',
-    prod:'in production', private:'private code',
-    p1:'Web platform and iOS app for a community soccer non-profit in Montréal: capacity-limited match sign-ups, QR code check-in, online payments, team chat and real-time match sheets for referees. 216 members, app published on the App Store.',
-    w1:'30 people tapping "I’m in" for a 20-spot match is a concurrency problem. Spot allocation has to be atomic on the server, never trusted to the client.',
-    payments:'payments', push:'push notifications',
-    d1:'saturday match', req:'requests', spots:'spots', wait:'waitlist', over:'overbooked',
-    selfhost:'self-hosted · desktop',
-    p2:'A self-hosted Stream Deck: turns a Google Nest Hub or a tablet into a touch control surface. Visual editor, live sync over SSE, keyboard macros, OBS and Spotify control, webhooks. Shipped as a Windows .exe.',
-    w2:'The backend runs natively, not in Docker. A Linux container can’t press your keys or see your installed apps.',
-    tap:'tap a tile', team:'team project · ÉTS',
-    p3:'Flight booking web app: multi-criteria search, seat selection on a cabin map, accounts, payment and ticket generation. Hand-rolled PHP MVC, MySQL, Docker and GitHub Actions CI.',
-    booked:'booked', seat:'seat', fun:'for fun',
-    p4:'<span class="kw">PaintCraft</span>: a Minecraft mod, because I wanted to see how the game worked inside. <span class="kw">2DJavaGame</span>: a 2D game in plain Java Swing, no engine and no libraries.',
-    paint:'pixel sim · click to paint',
-    now:'now', looking:'Looking for a software development internship,', where:'Montréal or remote.',
-    loading:'loading…', school:'B.Eng. in software engineering, Montréal.',
-    langs:'languages', tools:'tooling',
-    email:'email', copy:'copy', copied:'copied ✓', selected:'selected', cvlink:'download résumé (PDF)', based:'based in',
-    build:"let's build.", eof:'built by hand. no framework, no tracking. try :cv2.detect',
-    cv:'assets/CV-Amine-Dahmane-EN.pdf', langBtn:'Passer en français',
-    boot:['mounting ~/amine','loading projects/ (3)','connecting to the App Store','216 members online','compiling personality.ts','ready.'],
-    typed:['hello, recruiter','scroll or press j','last edited oct 2026'],
-    words:['full-stack','mobile','iOS','tools I want to exist','real users','shipping'],
-    full:'full', openS:'open', quit:'nice try. you can’t quit a portfolio.', badcmd:'E492: not an editor command: ', wake:'wake up, recruiter…'
-  }
-};
-window.LANG = (function(){
-  try{const s=localStorage.getItem('lang'); if(s==='fr'||s==='en') return s;}catch(e){}
-  return /^fr/i.test(navigator.language||'fr')?'fr':'en';
-})();
-window.t = k => (I18N[LANG]||I18N.fr)[k];
+  <!-- ==================== M'écrire ==================== -->
+  <section class="fen" id="contact" data-icone="msn" style="--l:52rem">
+    <header class="titre"><h2 data-en="Write to me">M'écrire</h2></header>
+    <div class="corps msn">
+      <ul class="coordonnees">
+        <li><img src="assets/icones/courriel.png" alt="" width="32" height="32"><a href="mailto:aminedahmanepro@gmail.com" id="courriel">aminedahmanepro@gmail.com</a><button type="button" class="bouton petit js-seul" id="copier" data-en="Copy">Copier</button></li>
+        <li><img src="assets/icones/globe.png" alt="" width="32" height="32"><a href="https://www.linkedin.com/in/dahmane" target="_blank" rel="noopener">linkedin.com/in/dahmane</a></li>
+        <li><img src="assets/icones/ie.png" alt="" width="32" height="32"><a href="https://github.com/DHMPROG" target="_blank" rel="noopener">github.com/DHMPROG</a></li>
+        <li><img src="assets/icones/cv.png" alt="" width="32" height="32"><a href="assets/CV-Amine-Dahmane.pdf" data-en-href="assets/CV-Amine-Dahmane-EN.pdf" target="_blank" rel="noopener" data-en="My résumé (PDF)">Mon CV (PDF)</a></li>
+      </ul>
+      <div class="js-seul" id="conversation"></div>
+    </div>
+  </section>
 
-window.EXPERIENCES = null;
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function renderExperiences(){
-  const ul=document.getElementById('logList'); if(!ul) return;
-  ul.querySelectorAll('.exp').forEach(n=>n.remove());
-  const loading=document.getElementById('expLoading');
-  if(EXPERIENCES===null){loading.hidden=false;return} loading.hidden=true;
-  const school=document.getElementById('school');
-  EXPERIENCES.forEach((e,i)=>{
-    const tr=(LANG==='en'&&e.en)||{};
-    const pick=k=>(Array.isArray(tr[k])?tr[k].length:tr[k])?tr[k]:e[k];
-    const tags=Array.isArray(pick('tags'))?pick('tags'):[], bullets=Array.isArray(pick('bullets'))?pick('bullets'):[];
-    const li=document.createElement('li'); li.className='exp rv in'; li.style.setProperty('--d',(i*.12)+'s');
-    li.innerHTML='<time>'+esc(pick('dates')||'')+'</time><span><b>'+esc(pick('role')||'')+', '+esc(e.company||'')+'</b>'
-      +(pick('org')?' <span class="cm">· '+esc(pick('org'))+'</span>':'')
-      +(bullets.length?'<ul class="bul">'+bullets.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>':'')
-      +(tags.length?'<ul class="stack">'+tags.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</span>';
-    ul.insertBefore(li,school);
-  });
-}
-function applyLang(){
-  const d=I18N[LANG]; document.documentElement.lang=LANG;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n]; if(v!=null) el.textContent=v});
-  document.querySelectorAll('[data-i18n-html]').forEach(el=>{const v=d[el.dataset.i18nHtml]; if(v!=null) el.innerHTML=v});
-  document.querySelectorAll('.session').forEach(el=>el.textContent=d.session);
-  document.querySelectorAll('a.cv').forEach(a=>a.href=d.cv);
-  const b=document.getElementById('langBtn'); if(b){b.setAttribute('aria-label',d.langBtn);b.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG))}
-  renderExperiences();
-}
-window.setLang = function(l){ if(l!=='fr'&&l!=='en') return false; LANG=l; try{localStorage.setItem('lang',l)}catch(e){} applyLang(); return true; };
-applyLang();
-fetch('data/experiences.json?v='+Date.now(),{cache:'no-store'})
-  .then(r=>r.ok?r.json():[]).catch(()=>[])
-  .then(list=>{EXPERIENCES=Array.isArray(list)?list:[];renderExperiences()});
-document.getElementById('langBtn').addEventListener('click',()=>setLang(LANG==='en'?'fr':'en'));
+</main>
 
-</script>
-<script>
-(function(){
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
-  const css = n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const buf=$('#buf'), secs=$$('#buf section');
-  const names={readme:'README.md',projects:'projects/',log:'log.txt',stack:'stack.toml',contact:'contact.sh'};
-  const modeEl=$('#mode'), setMode=m=>{modeEl.textContent=m;modeEl.dataset.m=m};
-  const mouse={x:-999,y:-999};
-  addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
+<noscript><p class="sans-js">Le bureau animé a besoin de JavaScript. Tout le contenu reste lisible ici. / The animated desktop needs JavaScript. All the content is still readable here.</p></noscript>
 
-  /* ---------- boot ---------- */
-  function boot(done){
-    const b=$('#boot'); if(RM){b.remove();return done()}
-    const B=t('boot'); const L=B.map((x,i)=>i<B.length-1?'[ ok ] '+x:x);
-    let i=0; const log=$('#bootLog'), bar=$('#bootBar');
-    (function n(){ if(i<L.length){const d=document.createElement('div');d.innerHTML=L[i].replace('[ ok ]','<span class="ok">[ ok ]</span>');log.appendChild(d);bar.style.width=((i+1)/L.length*100)+'%';i++;setTimeout(n,110+Math.random()*90)}
-      else setTimeout(()=>{b.classList.add('out');done();setTimeout(()=>b.remove(),800)},180)})();
-  }
-
-  /* ---------- gutters ---------- */
-  function gutters(){secs.forEach(s=>{const g=s.querySelector('.gut');const n=Math.max(1,Math.round(s.querySelector('.code').offsetHeight/23));let h='';for(let i=1;i<=n;i++)h+=i+'<br>';g.innerHTML=h;});}
-  gutters(); addEventListener('resize',gutters);
-
-  /* ---------- text scramble ---------- */
-  const glyphs='!<>-_\\/[]{}=+*^?#01';
-  function scramble(el,dur){
-    const final=el.dataset.final||(el.dataset.final=el.textContent); if(RM){el.textContent=final;return}
-    const s=performance.now();
-    (function f(now){const p=(now-s)/dur;let out='';
-      for(let i=0;i<final.length;i++){out+= (p*final.length>i||final[i]===' ')?final[i]:glyphs[(Math.random()*glyphs.length)|0]}
-      el.textContent=out; if(p<1) requestAnimationFrame(f); else el.textContent=final;})(s);
-  }
-  $$('.scr').forEach(h=>h.closest('.proj').addEventListener('pointerenter',()=>scramble(h,450)));
-
-  /* ---------- name split + decode ---------- */
-  function splitName(){ $$('#name .l1,#name .l2').forEach(p=>{const t=p.textContent;p.innerHTML=[...t].map(c=>'<span class="ch" aria-hidden="true">'+c+'</span>').join('')}); }
-  splitName();
-  function decodeName(){
-    if(RM) return; const chs=$$('#name .ch'), fin=chs.map(c=>c.textContent), s=performance.now();
-    (function f(now){let done=true;chs.forEach((c,i)=>{if(now-s<120+i*65){done=false;c.textContent=glyphs[(Math.random()*glyphs.length)|0];c.classList.add('g')}else{c.textContent=fin[i];c.classList.remove('g')}});if(!done)requestAnimationFrame(f)})(s);
-  }
-
-  /* ---------- typed + rotating words ---------- */
-  function typeStatus(){
-    const el=$('#typed'), lines=t('typed');
-    if(RM){el.textContent=lines[2];return} let li=0,ci=0,del=false;
-    (function st(){const L=lines[li];
-      if(!del){ci++;el.textContent=L.slice(0,ci);if(ci===L.length){if(li===lines.length-1)return;del=true;return setTimeout(st,900)}}
-      else{ci--;el.textContent=L.slice(0,ci);if(ci===0){del=false;li++}}
-      setTimeout(st,del?18:45)})();
-  }
-  let wi=0; function rotate(){ if(RM) return; setInterval(()=>{const words=t('words');wi=(wi+1)%words.length;const r=$('#rot');r.dataset.final=words[wi];r.textContent=words[wi];scramble(r,500)},2600) }
-
-  /* ---------- hero character field ---------- */
-  const fc=$('#field'), fx=fc.getContext('2d'); let FW,FH,fdpr,pts=[],pulses=[];
-  const set='.·:+*';
-  function sizeField(){const r=fc.getBoundingClientRect();fdpr=devicePixelRatio||1;FW=r.width;FH=r.height;fc.width=FW*fdpr;fc.height=FH*fdpr;fx.setTransform(fdpr,0,0,fdpr,0,0);
-    pts=[];const gap=22;for(let y=gap/2;y<FH;y+=gap)for(let x=gap/2;x<FW;x+=gap)pts.push({x,y,ox:x,oy:y,vx:0,vy:0});}
-  function drawField(now){
-    const r=fc.getBoundingClientRect(), mx=mouse.x-r.left, my=mouse.y-r.top;
-    fx.clearRect(0,0,FW,FH); fx.font='12px IBM Plex Mono, monospace'; fx.textAlign='center'; fx.textBaseline='middle';
-    const dim=css('--dim'), acc=css('--accent'), acc2=css('--accent2'); const t=now/1000;
-    pulses=pulses.filter(p=>now-p.t<1600);
-    for(const p of pts){
-      let dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);
-      if(d<120&&!RM){const f=(120-d)/120*1.8;p.vx+=dx/(d||1)*f;p.vy+=dy/(d||1)*f}
-      let heat=Math.max(0,1-d/140);
-      for(const pu of pulses){const rad=(now-pu.t)/1600*420,pd=Math.hypot(p.ox-pu.x,p.oy-pu.y);const w=Math.max(0,1-Math.abs(pd-rad)/30);if(w>0&&!RM){p.vx+=(p.ox-pu.x)/(pd||1)*w*1.4;p.vy+=(p.oy-pu.y)/(pd||1)*w*1.4;heat=Math.max(heat,w*(1-(now-pu.t)/1600))}}
-      p.vx+=(p.ox-p.x)*.06;p.vy+=(p.oy-p.y)*.06;p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy;
-      const idle=RM?0:(Math.sin(p.ox*.03+t*1.3)*Math.cos(p.oy*.04-t)+1)/2*.35;
-      const k=Math.min(4,Math.floor((heat+idle)*5));
-      fx.globalAlpha=Math.min(1,.16+idle*.35+heat*.84); fx.fillStyle=heat>.5?acc:heat>.15?acc2:dim;
-      fx.fillText(set[k],p.x,p.y);
-    }
-    fx.globalAlpha=1;
-  }
-
-  /* ---------- click sparks (global) ---------- */
-  const fxc=$('#fx'), sx=fxc.getContext('2d'); let sparks=[];
-  function sizeFx(){const d=devicePixelRatio||1;fxc.width=innerWidth*d;fxc.height=innerHeight*d;sx.setTransform(d,0,0,d,0,0)}
-  sizeFx(); addEventListener('resize',sizeFx);
-  addEventListener('pointerdown',e=>{
-    if(RM) return; const ch='{}<>/;=+*01';
-    for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*4;sparks.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,life:1,c:ch[(Math.random()*ch.length)|0]})}
-    const r=fc.getBoundingClientRect(); if(e.clientY>r.top&&e.clientY<r.bottom) pulses.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()});
-  });
-  function drawSparks(){sx.clearRect(0,0,innerWidth,innerHeight);if(!sparks.length)return;sx.font='13px IBM Plex Mono, monospace';sx.fillStyle=css('--accent');
-    sparks=sparks.filter(s=>s.life>0);for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vy+=.15;s.life-=.022;sx.globalAlpha=Math.max(0,s.life);sx.fillText(s.c,s.x,s.y)}sx.globalAlpha=1;}
-
-  /* ---------- custom cursor ---------- */
-  const cur=$('#cur'); let cx=0,cy=0;
-  $$('a,button,.tile,.demo,.chips span,.ch').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'))});
-  function moveCursor(){cx+=(mouse.x-cx)*.22;cy+=(mouse.y-cy)*.22;const w=cur.offsetWidth,h=cur.offsetHeight;cur.style.transform=`translate(${cx-w/2}px,${cy-h/2}px)`}
-
-  /* ---------- magnetic links + tilt ---------- */
-  if(FINE&&!RM){
-    $$('.mag,.themes button,.copy').forEach(el=>{
-      el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
-      el.addEventListener('pointerleave',()=>el.style.transform='');
-    });
-    $$('.tilt').forEach(el=>{
-      el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(600px) rotateY(${px*12}deg) rotateX(${-py*12}deg) translateZ(6px)`});
-      el.addEventListener('pointerleave',()=>el.style.transform='');
-    });
-  }
-
-  /* ---------- counters ---------- */
-  function countUp(el){const n=+el.dataset.count;if(RM)return;const s=performance.now();
-    (function f(now){const p=Math.min(1,(now-s)/1300);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s);}
-
-  /* ---------- seats demo ---------- */
-  const seatsEl=$('#seats'), seats=[];
-  for(let i=0;i<20;i++){const d=document.createElement('div');d.className='seat on';seatsEl.appendChild(d);seats.push(d)}
-  let seatTok=0;
-  function seatRun(n,onDone){
-    n=n||30; const tok=++seatTok; const st=$('#sStatus');
-    if(RM){const got=Math.min(20,n);seats.forEach((s,i)=>s.classList.toggle('on',i<got));$('#sReq').textContent=n;$('#sSpots').textContent=got;$('#sWait').textContent=Math.max(0,n-20);onDone&&onDone(got,n);return}
-    seats.forEach(s=>s.classList.remove('on')); let req=0,got=0;
-    st.textContent=t('openS'); st.className='';
-    const tick=()=>{ if(tok!==seatTok) return; req++;$('#sReq').textContent=req;
-      if(got<20){const s=seats[got++];s.classList.add('flash');setTimeout(()=>{s.classList.remove('flash');s.classList.add('on')},140)}
-      $('#sSpots').textContent=got;$('#sWait').textContent=Math.max(0,req-20);
-      if(got===20){st.textContent=t('full');st.className='full'}
-      if(req<n)setTimeout(tick,n>=25?45:60+Math.random()*130);
-      else{onDone&&onDone(got,req);setTimeout(()=>{if(tok===seatTok)seatRun()},3200)}};
-    setTimeout(tick,500);
-  }
-
-  /* ---------- nest tiles demo ---------- */
-  const acts=[['OBS','obs.scene'],['mute','audio.mute'],['clip','obs.replay'],['next','media.next'],['code','app.launch'],['lights','hue.toggle']];
-  const tilesEl=$('#tiles'); acts.forEach(a=>{const d=document.createElement('div');d.className='tile';d.textContent=a[0];tilesEl.appendChild(d)});
-  const tiles=[...tilesEl.children];
-  function tap(i){const t=tiles[i];t.classList.add('press');setTimeout(()=>t.classList.remove('press'),380);
-    const r=$('#req');r.dataset.final='POST /actions/'+acts[i][1]+' → 200 · '+(18+((Math.random()*40)|0))+'ms';scramble(r,300)}
-  tiles.forEach((t,i)=>t.addEventListener('click',()=>tap(i)));
-  function tileLoop(){if(RM)return;tap((Math.random()*6)|0);setTimeout(tileLoop,1100+Math.random()*900)}
-
-  /* ---------- pixel sim (game of life, click to paint) ---------- */
-  const pc=$('#paint'),px=pc.getContext('2d');const GW=40,GH=24;let g=[],tick=0;
-  function seed(){g=Array.from({length:GH},()=>Array.from({length:GW},()=>Math.random()<.28?1:0));tick=0}
-  function stepLife(){g=g.map((r,y)=>r.map((v,x)=>{let c=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(dx||dy)c+=g[(y+dy+GH)%GH][(x+dx+GW)%GW]}return (v&&(c===2||c===3))||(!v&&c===3)?1:0}));tick++;if(tick>180)seed()}
-  function drawLife(){const C=[css('--accent'),css('--third'),css('--accent2')];px.fillStyle=css('--panel');px.fillRect(0,0,200,120);
-    g.forEach((r,y)=>r.forEach((v,x)=>{if(v){px.fillStyle=C[(x+y)%3];px.fillRect(x*5,y*5,4,4)}}));$('#pTick').textContent='tick '+tick}
-  pc.addEventListener('pointerdown',e=>{const r=pc.getBoundingClientRect(),x=((e.clientX-r.left)/r.width*GW)|0,y=((e.clientY-r.top)/r.height*GH)|0;
-    [[0,0],[1,0],[2,0],[2,-1],[1,-2]].forEach(([dx,dy])=>{const yy=(y+dy+GH)%GH,xx=(x+dx+GW)%GW;g[yy][xx]=1});drawLife()});
-  seed();drawLife();
-  function lifeLoop(){if(RM)return;stepLife();drawLife();setTimeout(lifeLoop,130)}
-
-  /* ---------- marquee ---------- */
-  const mi=['TypeScript','Next.js','iOS','Svelte','FastAPI','SvelteKit','Python','Docker','PHP','Flutter','SQL','GitHub Actions','Tailwind','Java'];
-  $('#marq').innerHTML=mi.concat(mi).map(w=>'<span>'+w+'</span>').join('');
-
-  /* ---------- in-view triggers ---------- */
-  const started=new Set();
-  const io=new IntersectionObserver(es=>es.forEach(e=>{
-    if(!e.isIntersecting) return; const t=e.target;
-    if(t.matches('h2.sec')){t.classList.remove('yank');void t.offsetWidth;t.classList.add('yank');return}
-    if(started.has(t)) return; started.add(t);
-    if(t.classList.contains('rv')&&!RM) t.classList.add('in');
-    if(t.id==='seats') seatRun(); if(t.id==='tiles') tileLoop(); if(t.id==='paint') lifeLoop();
-    if(t.id==='logList') t.style.setProperty('--fill','calc(100% - 1rem)');
-    if(t.dataset.count) countUp(t);
-  }),{root:buf,threshold:.25});
-
-  /* ---------- status line + tabs ink ---------- */
-  const ink=$('#ink');
-  function moveInk(){const on=$('#tabs a.on');if(on){ink.style.left=on.offsetLeft+'px';ink.style.width=on.offsetWidth+'px'}}
-  function active(){
-    let c=secs[0];for(const s of secs){if(s.offsetTop-buf.offsetTop<=buf.scrollTop+90)c=s}
-    $('#file').textContent='~/amine/'+names[c.id];
-    $$('[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t===c.id));moveInk();
-    const max=buf.scrollHeight-buf.clientHeight,p=max<=0?1:buf.scrollTop/max;
-    $('#pos').textContent=Math.max(1,Math.round(p*100))+'%';$('#prog').style.width=(p*100)+'%';
-  }
-  buf.addEventListener('scroll',active,{passive:true});addEventListener('resize',moveInk);active();
-  buf.addEventListener('pointermove',e=>{const r=buf.getBoundingClientRect();$('#lc').textContent='Ln '+Math.max(1,Math.round((e.clientY-r.top+buf.scrollTop)/23))+', Col '+Math.max(1,Math.round((e.clientX-r.left)/8.4))});
-  $$('.proj').forEach(p=>{p.addEventListener('pointerenter',()=>{if(document.activeElement!==cmd)setMode('VISUAL')});p.addEventListener('pointerleave',()=>{if(document.activeElement!==cmd)setMode('NORMAL')})});
-  const jump=t=>buf.scrollTo({top:t.offsetTop-buf.offsetTop-8,behavior:RM?'auto':'smooth'});
-  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();jump(t)}));
-
-  /* ---------- clock ---------- */
-  function clock(){try{$('#clock').textContent=new Date().toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'America/Toronto'})}catch(e){}}
-  clock();setInterval(clock,1000);
-
-  /* ---------- matrix easter egg ---------- */
-  const rc=$('#rain'),rx=rc.getContext('2d');let rainOn=false,drops=[];
-  function rain(on){rainOn=on;rc.classList.toggle('on',on);if(on){const d=devicePixelRatio||1;rc.width=innerWidth*d;rc.height=innerHeight*d;rx.setTransform(d,0,0,d,0,0);drops=Array.from({length:Math.ceil(innerWidth/14)},()=>Math.random()*-40);setTimeout(()=>rain(false),4500)}}
-  function drawRain(){if(!rainOn)return;rx.fillStyle=css('--bg')+'22';rx.fillRect(0,0,innerWidth,innerHeight);rx.font='14px IBM Plex Mono, monospace';
-    drops.forEach((y,i)=>{rx.fillStyle=Math.random()<.1?css('--fg'):css('--accent2');rx.fillText('アミネ01{}<>/'[(Math.random()*13)|0],i*14,y*16);drops[i]=y>innerHeight/16&&Math.random()>.97?0:y+1})}
-
-  /* ---------- main loop ---------- */
-  sizeField(); addEventListener('resize',sizeField);
-  (function loop(now){drawField(now);drawSparks();if(FINE&&!RM)moveCursor();drawRain();requestAnimationFrame(loop)})(performance.now());
-
-  /* ---------- themes ---------- */
-  const wipe=$('#wipe');
-  const LIGHT=matchMedia('(prefers-color-scheme: light)');
-  const sysPalette=()=>LIGHT.matches?'papier':'nuit';
-  function setPalette(p,anim,save=true){
-    if(p==='clair'||p==='light')p='papier'; if(p==='sombre'||p==='dark')p='nuit';
-    if(!['nuit','papier','arcade'].includes(p))return false;
-    const apply=()=>{document.documentElement.dataset.palette=p;$$('.themes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p))};
-    if(anim&&!RM){wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');setTimeout(apply,330)}else apply();
-    if(save){try{localStorage.setItem('palette',p)}catch(e){}}
-    return true;
-  }
-  let saved=null; try{saved=localStorage.getItem('palette')}catch(e){}
-  if(saved!=='nuit'&&saved!=='papier') saved=null;
-  setPalette(saved||sysPalette(),false,false);
-  LIGHT.addEventListener&&LIGHT.addEventListener('change',()=>{let s=null;try{s=localStorage.getItem('palette')}catch(e){} if(s!=='nuit'&&s!=='papier')setPalette(sysPalette(),true,false)});
-  $$('.themes button').forEach(b=>b.addEventListener('click',()=>setPalette(b.dataset.p,true)));
-
-  /* ---------- Three.js à la demande (:cv2.depth) ---------- */
-  let p3d=null;
-  function get3d(){
-    if(window.ASCII3D) return Promise.resolve(window.ASCII3D);
-    if(p3d) return p3d;
-    const ok=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
-    if(!ok) return Promise.resolve(null);
-    p3d=import('./assets/scene3d.js').then(m=>(window.ASCII3D=m.start())).catch(e=>{console.warn('3D off:',e);p3d=null;return null});
-    return p3d;
-  }
-
-  /* ---------- cv2 : filtres et détection ---------- */
-  const winEl=$('.win'), layer=$('#cvLayer');
-  const CVF={canny:'url(#cv-canny)',sobel:'url(#cv-sobel)',gaussianblur:'blur(4px)',blur:'blur(4px)',threshold:'url(#cv-thresh)',cvtcolor:'grayscale(1)',gray:'grayscale(1)',bitwise_not:'invert(1) hue-rotate(180deg)',invert:'invert(1) hue-rotate(180deg)',resize:'url(#cv-pixel)',pixelate:'url(#cv-pixel)',dilate:'url(#cv-dilate)',erode:'url(#cv-erode)'};
-  const CVMSG={
-    canny:()=>'>>> cv2.Canny(frame, 100, 200) → edges '+innerWidth+'×'+innerHeight,
-    sobel:()=>'>>> cv2.Sobel(frame, cv2.CV_64F, 1, 1, ksize=3) → gradient map',
-    gaussianblur:()=>'>>> cv2.GaussianBlur(frame, (9, 9), 0)', blur:()=>'>>> cv2.GaussianBlur(frame, (9, 9), 0)',
-    threshold:()=>'>>> ret, mask = cv2.threshold(frame, 127, 255, cv2.THRESH_BINARY) → ret=127.0',
-    cvtcolor:()=>'>>> cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)', gray:()=>'>>> cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)',
-    bitwise_not:()=>'>>> cv2.bitwise_not(frame)', invert:()=>'>>> cv2.bitwise_not(frame)',
-    resize:()=>'>>> cv2.resize(frame, None, fx=0.1, fy=0.1, interpolation=cv2.INTER_NEAREST)', pixelate:()=>'>>> cv2.resize(frame, None, fx=0.1, fy=0.1, interpolation=cv2.INTER_NEAREST)'
-  };
-  CVMSG.dilate=()=>'>>> cv2.dilate(frame, np.ones((3, 3)), iterations=1)';
-  CVMSG.erode=()=>'>>> cv2.erode(frame, np.ones((2, 2)), iterations=1)';
-  let cvBoxes=[], trackOn=false, trackEl=null, tx=0, ty=0;
-  function clearBoxes(){cvBoxes.forEach(b=>b.remove());cvBoxes=[]}
-  buf.addEventListener('scroll',()=>{if(cvBoxes.length)clearBoxes()},{passive:true});
-  function cvFilter(f){winEl.classList.toggle('cv',!!f);winEl.style.filter=f||''}
-  function detect(){
-    clearBoxes(); const t0=performance.now();
-    const specs=[['#name','person: amine'],['.term','terminal'],['.facts b','metric'],['.proj h3','project'],['.demo','live_demo'],['.badge','badge'],['.why','insight'],['h2.sec','heading'],['.stack li','tech'],['.chips span','skill'],['.links a','link'],['.tree','file_tree']];
-    const cols=['var(--accent)','var(--accent2)','var(--third)'];
-    const found=[];
-    specs.forEach(([sel,label],k)=>$$(sel).forEach(el=>{
-      const r=el.getBoundingClientRect();
-      if(r.width<8||r.height<8||r.bottom<40||r.top>innerHeight-60||r.right<0||r.left>innerWidth)return;
-      if(found.length<18)found.push({r,label,c:cols[k%3]});
-    }));
-    const ms=Math.round(performance.now()-t0)+12;
-    const scan=document.createElement('div');scan.className='cvscan';layer.appendChild(scan);cvBoxes.push(scan);
-    found.forEach((f,i)=>{
-      const b=document.createElement('div');b.className='cvbox'+(f.r.top<60?' below':'');
-      const pad=4;Object.assign(b.style,{left:(f.r.left-pad)+'px',top:(f.r.top-pad)+'px',width:(f.r.width+pad*2)+'px',height:(f.r.height+pad*2)+'px'});
-      b.style.setProperty('--c',f.c);b.style.setProperty('--d',(RM?0:.55+i*.06)+'s');
-      const conf=(0.86+Math.random()*0.13).toFixed(2);
-      b.innerHTML='<span>'+f.label+' '+conf+'</span>';layer.appendChild(b);cvBoxes.push(b);
-    });
-    return '>>> model.detect(frame) → '+found.length+' objects in '+ms+'ms';
-  }
-  function track(){
-    trackOn=!trackOn;
-    if(!trackOn){trackEl&&trackEl.remove();trackEl=null;return '>>> tracker.release()'}
-    trackEl=document.createElement('div');trackEl.className='cvtrack';trackEl.innerHTML='<i></i><span>recruiter 0.98</span>';layer.appendChild(trackEl);
-    tx=mouse.x>0?mouse.x:innerWidth/2;ty=mouse.y>0?mouse.y:innerHeight/2;
-    (function tl(){if(!trackOn)return;tx+=((mouse.x>0?mouse.x:tx)-tx)*.12;ty+=((mouse.y>0?mouse.y:ty)-ty)*.12;
-      trackEl.style.transform='translate('+(tx-55)+'px,'+(ty-65)+'px)';requestAnimationFrame(tl)})();
-    (function lab(){if(!trackOn)return;trackEl.querySelector('span').textContent='recruiter '+(0.93+Math.random()*0.06).toFixed(2);setTimeout(lab,350)})();
-    return '>>> tracker = cv2.TrackerCSRT_create(); tracker.init(frame, cursor)';
-  }
-  function cv2cmd(raw){
-    if(/^import\s+cv2/i.test(raw)) return '>>> import cv2  # ok. try :cv2.detect · :cv2.Canny · :help cv2';
-    const name=raw.replace(/^cv2?\./i,'').replace(/\(.*$/,'').trim().toLowerCase();
-    if(name==='depth'||name==='stereobm'){
-      if(!window.ASCII3D){get3d().then(a=>flash(a?cv2cmd(raw):'cv2.error: depth needs WebGL'));return 'loading three.js…'}
-      clearBoxes(); const n=window.ASCII3D.depth(true);
-      return '>>> depth = cv2.StereoBM_create().compute(page) → '+(typeof n==='number'?n.toLocaleString()+' points · ':'')+'esc to close';
-    }
-    if(CVF[name]){clearBoxes();cvFilter(CVF[name]);return CVMSG[name]()}
-    if(name==='face_detect'||name==='cascadeclassifier'){return faceDetect()}
-    if(name==='detect'||name==='dnn'){return detect()}
-    if(name==='track'||name==='tracker'){return track()}
-    if(name==='reset'||name==='destroyallwindows'){window.ASCII3D&&window.ASCII3D.depth(false);cvFilter('');clearBoxes();if(trackOn)track();return '>>> cv2.destroyAllWindows()  # frame restored'}
-    return 'cv2.error: (-215) unknown function "'+name+'". try :help cv2';
-  }
-  function faceDetect(){
-    clearBoxes(); const r=$('#name').getBoundingClientRect();
-    const scan=document.createElement('div');scan.className='cvscan';layer.appendChild(scan);cvBoxes.push(scan);
-    const b=document.createElement('div');b.className='cvbox';Object.assign(b.style,{left:(r.left-6)+'px',top:(r.top-6)+'px',width:(r.width+12)+'px',height:(r.height+12)+'px'});
-    b.style.setProperty('--c','var(--third)');b.style.setProperty('--d','.6s');b.innerHTML='<span>face: not found 0.12</span>';layer.appendChild(b);cvBoxes.push(b);
-    return ">>> cv2.CascadeClassifier('haarcascade_frontalface.xml') → 0 faces. it's a portfolio, not a selfie. try :cv2.detect";
-  }
-  const CV_HELP='cv2: .depth .Canny .Sobel .GaussianBlur .threshold .cvtColor .bitwise_not .resize .dilate .erode .detect .face_detect .track .reset';
-
-  /* ---------- autocomplétion (catalogue des commandes) ---------- */
-  const IC={act:['↗','var(--accent2)'],term:['›','var(--accent)'],game:['◆','var(--third)'],fn:['ƒ','var(--accent2)'],sec:['§','var(--third)'],th:['◐','var(--accent)'],lang:['A','var(--accent)'],fun:['★','var(--third)'],sys:['?','var(--dim)'],mod:['⇣','var(--accent2)']};
-  const CMDS=[
-    ['sec','readme','','Aller à l’intro.','Jump to the intro.'],
-    ['sec','projects','','Aller aux projets.','Jump to projects.'],
-    ['sec','log','','Aller à l’expérience.','Jump to experience.'],
-    ['sec','stack','','Aller aux compétences.','Jump to skills.'],
-    ['sec','contact','','Aller au contact.','Jump to contact.'],
-    ['th','theme papier','light','Thème clair.','Light theme.'],
-    ['th','theme nuit','dark','Thème sombre.','Dark theme.'],
-    ['lang','lang fr','','Afficher le site en français.','Show the site in French.'],
-    ['lang','lang en','','Afficher le site en anglais.','Show the site in English.'],
-    ['mod','import cv2','','Charge le module. Essaie ensuite cv2.detect.','Loads the module. Then try cv2.detect.'],
-    ['fn','cv2.detect','(frame)','Détecte les éléments visibles et les encadre avec un label et un score de confiance.','Detects visible elements and draws labeled boxes with confidence scores.'],
-    ['fn','cv2.track','(frame, cursor)','Une boîte de suivi colle à ton curseur. Relance pour arrêter.','A tracking box follows your cursor. Run again to stop.'],
-    ['fn','cv2.Canny','(frame, 100, 200)','Détection de contours : la page devient des traits lumineux.','Edge detection: the page turns into glowing outlines.'],
-    ['fn','cv2.Sobel','(frame, CV_64F, 1, 1)','Gradient de Sobel : effet de relief gravé.','Sobel gradient: an embossed relief.'],
-    ['fn','cv2.GaussianBlur','(frame, (9, 9), 0)','Flou gaussien sur toute la page.','Gaussian blur over the whole page.'],
-    ['fn','cv2.threshold','(frame, 127, 255)','Seuillage binaire : noir et blanc pur.','Binary threshold: pure black and white.'],
-    ['fn','cv2.cvtColor','(frame, COLOR_BGR2GRAY)','Conversion en niveaux de gris.','Convert to grayscale.'],
-    ['fn','cv2.bitwise_not','(frame)','Inverse toutes les couleurs.','Invert every color.'],
-    ['fn','cv2.resize','(frame, fx=0.1, fy=0.1)','Pixelise la page (INTER_NEAREST).','Pixelate the page (INTER_NEAREST).'],
-    ['fn','cv2.reset','()','Annule les filtres et les boîtes.','Clears filters and boxes.'],
-    ['act','cv','pdf','Ouvre mon CV (PDF) dans la langue du site.','Opens my résumé (PDF) in the site language.'],
-    ['act','mail','copy','Copie mon courriel dans le presse-papiers.','Copies my email to the clipboard.'],
-    ['act','open heros','mtlherosduterrain.org','Ouvre le site de MTL Héros du Terrain.','Opens the MTL Héros du Terrain site.'],
-    ['act','open appstore','iOS','Ouvre l’app sur l’App Store.','Opens the app on the App Store.'],
-    ['act','open nest','github','Ouvre le repo nest-deck.','Opens the nest-deck repo.'],
-    ['act','open abdian','github','Ouvre le repo Abdian.','Opens the Abdian repo.'],
-    ['act','open github','DHMPROG','Ouvre mon profil GitHub.','Opens my GitHub profile.'],
-    ['act','open linkedin','dahmane','Ouvre mon LinkedIn.','Opens my LinkedIn.'],
-    ['term','whoami','--json','Retape ma fiche dans le terminal.','Retypes my profile in the terminal.'],
-    ['term','stats','','Mon bilan en chiffres, dans le terminal.','My numbers, in the terminal.'],
-    ['term','book 20','[requests]','Lance un vrai test de concurrence sur la démo des places : N requêtes pour 20 places, 0 surréservation.','Runs a concurrency test on the seats demo: N requests for 20 spots, zero overbooking.'],
-    ['act','qr','','Génère un QR code vers ce portfolio, à scanner avec un téléphone.','Draws a QR code to this portfolio to scan with a phone.'],
-    ['act','cast','nest hub','Envoie la page vers un Nest Hub (simulé), clin d’œil à nest-deck.','Casts the page to a Nest Hub (simulated), a nod to nest-deck.'],
-    ['term','git log','--oneline','Les vrais derniers commits de ce site, en direct de GitHub.','The real latest commits of this site, live from GitHub.'],
-    ['term','ls','-la','Liste les fichiers du portfolio.','Lists the portfolio files.'],
-    ['term','cat README.md','','Affiche l’intro dans le terminal.','Prints the intro in the terminal.'],
-    ['term','cat projects','','Résumé des projets.','Project summary.'],
-    ['term','cat log.txt','','Mon expérience.','My experience.'],
-    ['term','cat stack.toml','','Mes compétences, en TOML.','My skills, as TOML.'],
-    ['term','cat contact.sh','','Comment me joindre.','How to reach me.'],
-    ['term','top','','Moniteur système façon htop, avec mes projets comme processus. q pour quitter.','An htop-style monitor with my projects as processes. q to quit.'],
-    ['game','snake','','Un snake dans le terminal. Flèches ou WASD, glisser sur mobile.','Snake in the terminal. Arrows or WASD, swipe on mobile.'],
-    ['game','sudo hire amine','','La commande que tout recruteur devrait taper.','The command every recruiter should run.'],
-    ['game','coffee','','Une tasse ASCII qui se remplit.','An ASCII cup filling up.'],
-    ['game','konami','','Un indice pour débloquer le thème secret.','A hint to unlock the secret theme.'],
-    ['fn','cv2.face_detect','(frame)','Cherche un visage. Spoiler : c’est un portfolio.','Looks for a face. Spoiler: it’s a portfolio.'],
-    ['fn','cv2.dilate','(frame, kernel)','Dilatation morphologique : tout le texte s’épaissit.','Morphological dilation: all text gets bolder.'],
-    ['fn','cv2.depth','(page)','Carte de profondeur : la page devient un nuage de points 3D qu’on fait tourner.','Depth map: the page becomes a 3D point cloud you can orbit.'],
-    ['fn','cv2.erode','(frame, kernel)','Érosion morphologique : tout le texte s’amincit.','Morphological erosion: all text gets thinner.'],
-    ['fun','matrix','','Pluie de code pendant quelques secondes.','Code rain for a few seconds.'],
-    ['fun','boom','','Explosions d’étincelles partout.','Sparks everywhere.'],
-    ['sys','help','','Liste les commandes.','List commands.'],
-    ['sys','help cv2','','Liste les fonctions cv2.','List cv2 functions.'],
-    ['sys','q','','Quitter. Enfin, essayer.','Quit. Or try to.'],
-  ];
-  // correspondance floue : sous-séquence, bonus préfixe / contigu / début de mot
-  function fuzzy(q,str){
-    const s2=str.toLowerCase(); q=q.toLowerCase(); if(!q) return {score:0,idx:[]};
-    let si=0,score=0,prev=-2,idx=[];
-    for(const ch of q){ if(ch===' '){const k=s2.indexOf(' ',si);if(k<0)return null;si=k;}
-      const k=s2.indexOf(ch,si); if(k<0) return null;
-      score+= k===prev+1?6:1; if(k===0)score+=8; if(k>0&&/[.\s_]/.test(s2[k-1]))score+=4;
-      idx.push(k); prev=k; si=k+1; }
-    return {score:score-str.length*.05,idx};
-  }
-  const sugEl=$('#sug'); let sugItems=[], sugSel=0;
-  function hl(name,idx){let o='';for(let i=0;i<name.length;i++){const c=name[i].replace(/&/g,'&amp;').replace(/</g,'&lt;');o+=idx.includes(i)?'<b>'+c+'</b>':c}return o}
-  function closeSug(){sugEl.hidden=true;sugItems=[];cmd.removeAttribute('aria-activedescendant')}
-  function updateSug(){
-    const v=cmd.value; if(!v.startsWith(':')||/[()]/.test(v)) return closeSug();
-    const q=v.slice(1).replace(/^cv\./i,'cv2.');
-    sugItems=CMDS.map(c=>({c,m:fuzzy(q,c[1])})).filter(x=>x.m).sort((a,b)=>b.m.score-a.m.score).slice(0,12);
-    if(!sugItems.length) return closeSug();
-    if(sugSel>=sugItems.length) sugSel=0;
-    renderSug();
-  }
-  function renderSug(){
-    const en=window.LANG==='en';
-    const rows=sugItems.map((x,i)=>{const [k,n,sig]=x.c;const [g,col]=IC[k];
-      return '<li id="sg'+i+'" role="option" data-i="'+i+'" class="'+(i===sugSel?'on':'')+'" aria-selected="'+(i===sugSel)+'"><span class="ic" style="--ic:'+col+'">'+g+'</span><span class="nm">'+hl(n,x.m.idx)+'</span><span class="sg">'+sig.replace(/</g,'&lt;')+'</span></li>'}).join('');
-    const c=sugItems[sugSel].c;
-    const kind={act:'action',term:'terminal',game:'game',fn:'function',sec:'section',th:'theme',lang:'language',fun:'easter egg',sys:'command',mod:'module'}[c[0]];
-    sugEl.innerHTML='<ul>'+rows+'<li class="foot" aria-hidden="true">↑↓ · Tab '+(en?'complete':'compléter')+' · ↵ '+(en?'run':'lancer')+' · Esc</li></ul>'
-      +'<div class="doc"><code>'+(c[1].startsWith('cv2.')?c[1]+c[2]:c[1]+(c[2]?'  ('+c[2]+')':''))+'</code>'+(en?c[4]:c[3])+'<div class="ex">'+kind+'</div></div>';
-    sugEl.hidden=false; cmd.setAttribute('aria-activedescendant','sg'+sugSel);
-    const on=sugEl.querySelector('li.on'); on&&on.scrollIntoView({block:'nearest'});
-  }
-  function acceptSug(runIt){const x=sugItems[sugSel];if(!x)return false;cmd.value=':'+x.c[1];closeSug();if(runIt)run(cmd.value);return true}
-
-  /* ---------- command line ---------- */
-  const cmd=$('#cmdline');
-  function flash(m){closeSug();cmd.value='';cmd.placeholder=m||':theme papier | nuit';cmd.blur();setMode('NORMAL')}
-  function run(v){
-    v=v.trim().replace(/^:/,'');const [c,arg]=v.split(/\s+/);
-    if(/^(cv2?\.|import\s+cv2)/i.test(v)) return flash(cv2cmd(v));
-    if(c==='help'&&arg==='cv2') return flash(CV_HELP);
-    {const r=ext(v,c,arg); if(r!==undefined) return flash(r);}
-    if(c==='theme'||c==='colo'||c==='colorscheme') return flash(setPalette(arg,true)?'theme → '+arg:'E185: no theme "'+(arg||'')+'". try papier, nuit');
-    if(names[c]){jump(document.getElementById(c));return flash('')}
-    if(c==='matrix'){rain(true);return flash(t('wake'))}
-    if(c==='boom'){for(let i=0;i<6;i++)setTimeout(()=>dispatchEvent(new PointerEvent('pointerdown',{clientX:Math.random()*innerWidth,clientY:Math.random()*innerHeight})),i*120);return flash('💥')}
-    if(c==='q'||c==='wq'||c==='q!') return flash(t('quit'));
-    if(c==='lang'){const ok=setLang(arg);if(ok)typeTerm();return flash(ok?'lang → '+arg:'lang: fr | en')}
-    if(c==='help'){helpTerm();return flash(':help → terminal · :help cv2')}
-    flash(t('badcmd')+v+' (:help)');
-  }
-  cmd.addEventListener('focus',()=>{setMode('COMMAND');if(!cmd.value)cmd.value=':';sugSel=0;updateSug()});
-  cmd.addEventListener('blur',()=>{setMode('NORMAL');setTimeout(closeSug,120)});
-  cmd.addEventListener('input',()=>{sugSel=0;updateSug()});
-  cmd.addEventListener('keydown',e=>{
-    const open=!sugEl.hidden&&sugItems.length;
-    if(open&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();sugSel=(sugSel+(e.key==='ArrowDown'?1:-1)+sugItems.length)%sugItems.length;renderSug();return}
-    if(open&&e.key==='Tab'){e.preventDefault();acceptSug(false);return}
-    if(e.key==='Enter'){e.preventDefault();
-      const val=cmd.value.trim(), body=val.replace(/^:/,''), first=body.split(/\s+/)[0].toLowerCase();
-      const exact=open&&sugItems.some(x=>':'+x.c[1].toLowerCase()===val.toLowerCase());
-      const withArgs=/\s\S/.test(body)&&CMDS.some(c=>c[1].split(' ')[0].toLowerCase()===first);
-      if(open&&!exact&&!withArgs&&val.length>1) return acceptSug(true);
-      closeSug();run(cmd.value);return}
-    if(e.key==='Escape'){e.preventDefault();if(open)return closeSug();flash('')}
-  });
-  sugEl.addEventListener('pointerdown',e=>{const li=e.target.closest('li[data-i]');e.preventDefault();if(!li)return;sugSel=+li.dataset.i;acceptSug(true)});
-  sugEl.addEventListener('pointermove',e=>{const li=e.target.closest('li[data-i]');if(li&&+li.dataset.i!==sugSel){sugSel=+li.dataset.i;renderSug()}});
-  document.addEventListener('keydown',e=>{
-    if(e.target===cmd||e.metaKey||e.ctrlKey||e.altKey)return;
-    if(e.key===':'){e.preventDefault();cmd.value=':';cmd.focus();updateSug();return}
-    if(e.key==='j')buf.scrollBy({top:90});else if(e.key==='k')buf.scrollBy({top:-90});
-    else if(e.key==='g')buf.scrollTo({top:0});else if(e.key==='G')buf.scrollTo({top:buf.scrollHeight});
-    else if(/^[1-5]$/.test(e.key))jump(secs[+e.key-1]);
-  });
-
-  /* ---------- copy ---------- */
-  $('#copyMail').addEventListener('click',function(){
-    const b=this,txt=$('#mail').textContent,done=()=>{b.textContent=t('copied');setTimeout(()=>b.textContent=t('copy'),1400)};
-    const sel=()=>{const r=document.createRange();r.selectNodeContents($('#mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=t('selected')};
-    try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()}
-  });
-
-  /* ---------- terminal du hero ---------- */
-  function termTokens(){
-    const L=window.LANG==='en';
-    return [
-      ['p','$ '],['','whoami --json\n'],
-      ['','{\n'],
-      ['k','  "name"'],['',': '],['s','"Amine Dahmane"'],['',',\n'],
-      ['k','  "school"'],['',': '],['s','"ÉTS — '+(L?'software eng.':'génie logiciel')+'"'],['',',\n'],
-      ['k','  "seeking"'],['',': '],['s','"'+(L?'internship, ':'stage, ')+t('session')+'"'],['',',\n'],
-      ['k','  "ships"'],['',': ['],['s','"web"'],['',', '],['s','"iOS"'],['',', '],['s','"tools"'],['','],\n'],
-      ['k','  "users"'],['',': '],['s','216'],['',',\n'],
-      ['k','  "stack"'],['',': ['],['s','"TS"'],['',', '],['s','"Python"'],['',', '],['s','"Swift-ish"'],['','],\n'],
-      ['k','  "coffee"'],['',': '],['s','true'],['','\n}\n'],
-      ['p','$ '],['','git log --oneline -3\n'],
-      ...((window.COMMITS&&window.COMMITS.length)?window.COMMITS.slice(0,3).flatMap(c=>[['s',c.h],['',' '+c.m.slice(0,48)+'\n']]):[['c','(github api offline)\n']]),
-      ['p','$ '],
-    ];
-  }
-  const escT=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  let termRun=0;
-  function typeTerm(){
-    const out=$('#termOut'); if(!out) return; const toks=termTokens(), id=++termRun;
-    const full=toks.map(([c,x])=>c?'<span class="'+c+'">'+escT(x)+'</span>':escT(x)).join('');
-    if(RM){out.innerHTML=full+'<span class="cur"></span>';return}
-    let ti=0,ci=0;
-    (function step(){
-      if(id!==termRun) return;
-      if(ti>=toks.length){out.innerHTML=full+'<span class="cur"></span>';return}
-      ci++; if(ci>toks[ti][1].length){ti++;ci=0;return setTimeout(step,0)}
-      let h='';for(let i=0;i<ti;i++){const [c,x]=toks[i];h+=c?'<span class="'+c+'">'+escT(x)+'</span>':escT(x)}
-      const [c,x]=toks[ti];const part=escT(x.slice(0,ci));h+=c?'<span class="'+c+'">'+part+'</span>':part;
-      out.innerHTML=h+'<span class="cur"></span>';
-      const ch=x[ci-1]; setTimeout(step,ch==='\n'?(toks[ti][0]===''&&x.startsWith('whoami')||x.startsWith('git')?380:60):14+Math.random()*26);
-    })();
-  }
-  document.getElementById('langBtn').addEventListener('click',()=>setTimeout(typeTerm,0));
-
-  /* ---------- commandes étendues ---------- */
-  const termEl=$('#term'), termOut=$('#termOut');
-  let termTimer=null, termMode=null, termFloat=false, termHome=null;
-  const E=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  const S=(c,x)=>'<span class="'+c+'">'+E(x)+'</span>';
-  const pad=(x,n)=>{x=String(x);return x.length>=n?x:x+' '.repeat(n-x.length)};
-  function termStop(){clearInterval(termTimer);clearTimeout(termTimer);termTimer=null;termMode=null}
-  function termOpen(){
-    const hidden=getComputedStyle(termEl).display==='none' && !termEl.classList.contains('float');
-    const away=buf.scrollTop>secs[0].offsetHeight*.45;
-    if(hidden||away||termEl.classList.contains('float')){
-      if(!termFloat){termFloat=true;termHome=[termEl.parentNode,termEl.nextSibling];document.body.appendChild(termEl);termEl.classList.add('float');const sc=document.createElement('div');sc.className='scrim';sc.id='termScrim';sc.addEventListener('click',termClose);document.body.appendChild(sc);}
-    }
-  }
-  function termClose(){termStop();termRun++;termFloat=false;termEl.classList.remove('float');if(termHome){termHome[0].insertBefore(termEl,termHome[1]);termHome=null}const sc=$('#termScrim');sc&&sc.remove();termOut.innerHTML='<span class="p">$ </span><span class="cur"></span>'}
-  $('#termX').addEventListener('click',termClose);
-  function termShow(cmdText,lines,done){
-    termStop(); const id=++termRun; termOpen();
-    const pre=S('p','$ '); let i=0;
-    (function ty(){ if(id!==termRun)return;
-      if(i<=cmdText.length){termOut.innerHTML=pre+E(cmdText.slice(0,i))+'<span class="cur"></span>';i++;return setTimeout(ty,RM?0:16)}
-      let k=0;(function ln(){ if(id!==termRun)return;
-        termOut.innerHTML=pre+E(cmdText)+'\n'+lines.slice(0,k).join('\n')+(k>=lines.length?'\n'+pre+'<span class="cur"></span>':'');
-        termOut.scrollTop=termOut.scrollHeight;
-        if(k<lines.length){k++;setTimeout(ln,RM?0:26)} else done&&done(id)})();
-    })();
-  }
-  const LINKS={heros:'https://mtlherosduterrain.org',appstore:'https://apps.apple.com/ca/app/id6779714335',nest:'https://github.com/DHMPROG/nest-deck',abdian:'https://github.com/DHMPROG/TCH099-Abdian',github:'https://github.com/DHMPROG',linkedin:'https://www.linkedin.com/in/dahmane'};
-  const EMAIL='aminedahmanepro@gmail.com';
-
-  /* commits réels depuis l'API GitHub (repli : rien) */
-  window.COMMITS=null;
-  const commitsP=fetch('https://api.github.com/repos/DHMPROG/DHMPROG.github.io/commits?per_page=6')
-    .then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j))window.COMMITS=j.map(c=>({h:c.sha.slice(0,7),m:(c.commit.message||'').split('\n')[0],d:(c.commit.author&&c.commit.author.date||'').slice(0,10)}));return window.COMMITS}).catch(()=>null);
-
-  function helpTerm(){
-    const g=k=>CMDS.filter(c=>c[0]===k).map(c=>c[1]);
-    const row=(lab,arr)=>S('k',pad(lab,10))+arr.map(x=>':'+x).join('  ');
-    termShow('help',[row('nav',g('sec')),row('actions',g('act')),row('terminal',g('term')),row('cv2',g('fn').concat(g('mod'))),row('fun',g('game').concat(g('fun'))),row('settings',g('th').concat(g('lang'))),'',S('c','tip: type : and use ↑ ↓ Tab ↵')]);
-  }
-  function stats(){
-    const since=new Date(2024,4,1), days=Math.floor((Date.now()-since)/864e5);
-    const bar=n=>S('bar','█'.repeat(n))+S('c','░'.repeat(20-n));
-    termShow('stats --me',[
-      S('k',pad('members',12))+S('s',pad('216',8))+bar(20),
-      S('k',pad('apps live',12))+S('s',pad('1',8))+'App Store (iOS)',
-      S('k',pad('projects',12))+S('s',pad('3',8))+'heros-du-terrain · nest-deck · abdian',
-      S('k',pad('shipping',12))+S('s',pad(days+'d',8))+'since May 2024',
-      S('k',pad('seeking',12))+S('s',t('session'))+' internship',
-      S('k',pad('overbooked',12))+S('s','0')
-    ]);
-  }
-  function lsCmd(){
-    termShow('ls -la ~/amine',[
-      S('c','drwxr-xr-x  amine  staff   ')+S('ok','projects/'),
-      S('c','-rw-r--r--  amine  staff   ')+'README.md',
-      S('c','-rw-r--r--  amine  staff   ')+'log.txt',
-      S('c','-rw-r--r--  amine  staff   ')+'stack.toml',
-      S('c','-rwxr-xr-x  amine  staff   ')+S('bar','contact.sh*'),
-      S('c','-rw-r--r--  amine  staff   ')+'cv.pdf',
-      '',S('c','try :cat README.md')]);
-  }
-  function catCmd(f){
-    f=(f||'').toLowerCase().replace(/^\.?\//,'');
-    const en=LANG==='en'; let L=null;
-    if(f==='readme.md'||f==='readme') L=['# Amine Dahmane','',E($('.tag').textContent.trim()),'','focus: full-stack · mobile · tools I want to exist'];
-    else if(f==='projects'||f==='projects/') L=[S('k','heros-du-terrain')+'  Next.js · iOS · '+(en?'216 members, live on the App Store':'216 membres, sur l’App Store'),S('k','nest-deck       ')+'  FastAPI · SvelteKit · '+(en?'self-hosted Stream Deck':'Stream Deck auto-hébergé'),S('k','abdian          ')+'  PHP MVC · MySQL · '+(en?'flight booking':'réservation de vols'),S('k','side-quests     ')+'  PaintCraft · 2DJavaGame'];
-    else if(f==='log.txt'||f==='log'){L=[];(window.EXPERIENCES||[]).forEach(e=>{const tr=(en&&e.en)||{};const pk=k=>tr[k]||e[k];L.push(S('s',pk('dates'))+'  '+E(pk('role'))+', '+E(e.company));(pk('bullets')||[]).forEach(b=>L.push('  → '+E(b)))});if(!L.length)L=['…']}
-    else if(f==='stack.toml'||f==='stack') L=$$('.skills>div').map(d=>{const k=d.firstElementChild.textContent.trim();const v=[...d.querySelectorAll('.chips span')].map(x=>'"'+x.textContent+'"');return S('k',k)+' = ['+S('s',v.join(', '))+']'});
-    else if(f==='contact.sh'||f==='contact') L=['#!/bin/sh','EMAIL='+S('s','"'+EMAIL+'"'),'GITHUB='+S('s','"github.com/DHMPROG"'),'LINKEDIN='+S('s','"linkedin.com/in/dahmane"'),'echo '+S('s','"'+(en?'open to an internship, ':'ouvert à un stage, ')+t('session')+'"')];
-    else if(f==='cv.pdf') L=[S('c','cat: cv.pdf: binary file. try :cv')];
-    else L=[S('c','cat: '+E(f||'')+': No such file or directory. try :ls')];
-    termShow('cat '+(f||''),L);
-  }
-  function gitLog(){
-    termShow('git log --oneline -6',[S('c','fetching github.com/DHMPROG/DHMPROG.github.io…')],id=>{
-      commitsP.then(cs=>{ if(id!==termRun)return;
-        const L=cs&&cs.length?cs.map(c=>S('s',c.h)+' '+S('c',c.d)+' '+E(c.m)):[S('c','offline: GitHub API unreachable')];
-        termOut.innerHTML=S('p','$ ')+'git log --oneline -6\n'+L.join('\n')+'\n'+S('p','$ ')+'<span class="cur"></span>';
-      });
-    });
-  }
-  function top(){
-    termStop(); termOpen(); termRun++; termMode='top';
-    const since=new Date(2024,4,1);
-    const procs=[['1024','heros-du-terrain','prod · 216 users'],['2048','nest-deck','casting'],['3072','abdian','ci passing'],['4096','portfolio','you are here'],['5120','coffee.sh','refilling'],['6144','job-search',t('session')]];
-    const draw=()=>{ if(termMode!=='top')return;
-      const up=Math.floor((Date.now()-since)/864e5), la=[0,0,0].map(()=> (0.4+Math.random()*1.4).toFixed(2)).join(' ');
-      const rows=procs.map(([pid,n,st])=>{const cpu=(Math.random()*(n==='heros-du-terrain'?60:25)+1).toFixed(1);const b=Math.round(cpu/10);
-        return pad(pid,6)+S('k',pad(n,18))+pad(cpu,6)+S('bar','|'.repeat(b))+S('c','.'.repeat(Math.max(0,8-b)))+'  '+S('c',st)});
-      termOut.innerHTML=S('p','$ ')+'top\n'+'up '+up+' days · load avg '+la+'\n'+'<span class="hd">'+pad('PID',6)+pad('COMMAND',18)+pad('CPU%',6)+pad('',10)+'STATUS</span>\n'+rows.join('\n')+'\n'+S('c','q / esc to quit');
-    };
-    draw(); termTimer=setInterval(draw,1000);
-  }
-  function coffee(){
-    termStop(); termOpen(); const id=++termRun; termMode='coffee'; let lvl=0;
-    const cup=l=>{const fill=r=>r>=5-l;return ['      ( (','       ) )','    ........',
-      '    |'+(fill(1)?S('bar','≈≈≈≈≈≈'):'      ')+'|]','    |'+(fill(2)?S('bar','≈≈≈≈≈≈'):'      ')+'| ]','    |'+(fill(3)?S('bar','≈≈≈≈≈≈'):'      ')+'|_]','    |'+(fill(4)?S('bar','≈≈≈≈≈≈'):'      ')+'|','    \\______/'].join('\n')};
-    const step=()=>{ if(id!==termRun||termMode!=='coffee')return;
-      termOut.innerHTML=S('p','$ ')+'./coffee.sh\n\n'+cup(lvl)+'\n\n'+(lvl<4?S('c','brewing'+'.'.repeat(lvl+1)):S('ok','☕ ready. let’s talk → :mail'));
-      if(lvl<4){lvl++;termTimer=setTimeout(step,RM?0:600)} else termMode=null;
-    }; step();
-  }
-  /* snake */
-  let snake=null;
-  function snakeStart(){
-    termStop(); termOpen(); termRun++; termMode='snake';
-    const fs=parseFloat(getComputedStyle(termOut).fontSize)||13, cols=Math.floor((termOut.clientWidth-36)/(fs*.6));
-    const W=Math.max(10,Math.min(26,Math.floor((cols-2)/2))),H=W<18?14:12; let best=0; try{best=+localStorage.getItem('snakeBest')||0}catch(e){}
-    snake={W,H,body:[[5,6],[4,6],[3,6]],dir:[1,0],next:[1,0],food:null,score:0,best,over:false};
-    placeFood(); drawSnake(); termTimer=setInterval(tickSnake,RM?160:115);
-  }
-  function placeFood(){const g=snake;do{g.food=[(Math.random()*g.W)|0,(Math.random()*g.H)|0]}while(g.body.some(p=>p[0]===g.food[0]&&p[1]===g.food[1]))}
-  function tickSnake(){
-    const g=snake; if(!g||g.over||termMode!=='snake')return;
-    g.dir=g.next; const h=[g.body[0][0]+g.dir[0],g.body[0][1]+g.dir[1]];
-    if(h[0]<0||h[1]<0||h[0]>=g.W||h[1]>=g.H||g.body.some(p=>p[0]===h[0]&&p[1]===h[1])){g.over=true;if(g.score>g.best){g.best=g.score;try{localStorage.setItem('snakeBest',g.best)}catch(e){}}drawSnake();return}
-    g.body.unshift(h); if(h[0]===g.food[0]&&h[1]===g.food[1]){g.score++;placeFood()} else g.body.pop();
-    drawSnake();
-  }
-  function drawSnake(){
-    const g=snake; let o=S('p','$ ')+'./snake  '+S('c','score ')+S('s',g.score)+S('c','  best ')+S('s',Math.max(g.best,g.score))+'\n┌'+'─'.repeat(g.W*2)+'┐\n';
-    for(let y=0;y<g.H;y++){o+='│';for(let x=0;x<g.W;x++){const i=g.body.findIndex(p=>p[0]===x&&p[1]===y);
-      o+= i===0?S('bar','██'):i>0?S('ok','██'):(g.food[0]===x&&g.food[1]===y?S('s','●'+' '):'  ')}o+='│\n'}
-    o+='└'+'─'.repeat(g.W*2)+'┘\n'+(g.over?S('bar','game over')+S('c','  r restart · esc quit'):S('c','←↑↓→ / wasd · swipe · esc quit'));
-    termOut.innerHTML=o;
-  }
-  function snakeDir(d){const g=snake;if(!g||termMode!=='snake')return;if(g.dir[0]+d[0]===0&&g.dir[1]+d[1]===0)return;g.next=d}
-  let sx0=null,sy0=null;
-  termEl.addEventListener('touchstart',e=>{if(termMode!=='snake')return;sx0=e.touches[0].clientX;sy0=e.touches[0].clientY},{passive:true});
-  termEl.addEventListener('touchend',e=>{if(termMode!=='snake'||sx0===null)return;const dx=e.changedTouches[0].clientX-sx0,dy=e.changedTouches[0].clientY-sy0;
-    if(snake.over){snakeStart();return} if(Math.max(Math.abs(dx),Math.abs(dy))<20)return; snakeDir(Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)]);sx0=null});
-  /* clavier prioritaire : snake, top, fermeture, konami */
-  const KON=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']; let kpos=0;
-  document.addEventListener('keydown',e=>{
-    if(e.target===cmd) return;
-    if(termMode==='snake'){
-      const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];
-      if(m){e.preventDefault();e.stopImmediatePropagation();snakeDir(m);return}
-      if(e.key==='r'&&snake&&snake.over){e.preventDefault();e.stopImmediatePropagation();snakeStart();return}
-    }
-    if((e.key==='Escape'||(e.key==='q'&&termMode==='top'))&&(termFloat||termMode||$('.qrbox'))){e.preventDefault();e.stopImmediatePropagation();closeQr();if(termFloat)termClose();else{termStop();typeTerm()}return}
-    if(termMode==='snake'&&e.key!==':'){e.stopImmediatePropagation();return}
-    const k=e.key.length===1?e.key.toLowerCase():e.key;
-    kpos= k===KON[kpos]?kpos+1:(k===KON[0]?1:0);
-    if(kpos===KON.length){kpos=0;setPalette('arcade',true);flash('🕹  arcade mode unlocked · :theme nuit to go back')}
-  },true);
-  /* QR */
-  let qrLib=null;
-  function loadQr(){ if(window.qrcode) return Promise.resolve(window.qrcode); if(qrLib) return qrLib;
-    qrLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';sc.onload=()=>res(window.qrcode);sc.onerror=()=>{qrLib=null;rej()};document.head.appendChild(sc)}); return qrLib; }
-  function closeQr(){const q=$('.qrbox');if(q){q.remove();const sc=$('#qrScrim');sc&&sc.remove()}}
-  function showQr(){
-    const url='https://dhmprog.github.io/';
-    loadQr().then(qrcode=>{
-      closeQr(); const q=qrcode(0,'M'); q.addData(url); q.make(); const n=q.getModuleCount(), sz=8;
-      const sc=document.createElement('div');sc.className='scrim';sc.id='qrScrim';sc.addEventListener('click',closeQr);document.body.appendChild(sc);
-      const box=document.createElement('div');box.className='qrbox';box.innerHTML='<canvas width="'+n*sz+'" height="'+n*sz+'"></canvas><div><b>dhmprog.github.io</b><br>'+(LANG==='en'?'scan me · esc to close':'scanne-moi · échap pour fermer')+'</div>';
-      box.addEventListener('click',closeQr);document.body.appendChild(box);
-      const cx=box.querySelector('canvas').getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,n*sz,n*sz);
-      const cells=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))cells.push([r,c]);
-      cells.sort(()=>Math.random()-.5); cx.fillStyle='#111';
-      if(RM){cells.forEach(([r,c])=>cx.fillRect(c*sz,r*sz,sz,sz));return}
-      let i=0;(function d(){const k=Math.ceil(cells.length/28);for(let j=0;j<k&&i<cells.length;j++,i++){const [r,c]=cells[i];cx.fillRect(c*sz,r*sz,sz,sz)}if(i<cells.length)requestAnimationFrame(d)})();
-    }).catch(()=>flash('qr: could not load the generator (offline?)'));
-    return '>>> qrcode.make("'+url+'")';
-  }
-  /* cast */
-  function cast(){
-    if($('.castfx')) return 'cast: already casting';
-    const fx=document.createElement('div');fx.className='castfx';fx.innerHTML='<i></i>Casting to Nest Hub · living room';document.body.appendChild(fx);
-    winEl.classList.add('casting');
-    setTimeout(()=>{fx.innerHTML='<i></i>Connected · 1280×800 · SSE live sync'},1400);
-    setTimeout(()=>{winEl.classList.remove('casting');setTimeout(()=>fx.remove(),400)},RM?1500:3600);
-    return '>>> pychromecast.get_listed_chromecasts(["Living Room"])[0].media_controller.play_media(page)';
-  }
-  /* sudo */
-  function sudo(rest){
-    if(/^hire\s+amine\b/i.test(rest)){
-      flash('[sudo] password for recruiter: ••••••••');
-      setTimeout(()=>{flash('✓ Permission granted. Contacting Amine…');jump($('#contact'));
-        setTimeout(()=>{const h=$('#contact h2.sec');h.classList.remove('yank');void h.offsetWidth;h.classList.add('yank');$('#mail').classList.add('hire');setTimeout(()=>$('#mail').classList.remove('hire'),3400)},700)},1100);
-      return '[sudo] password for recruiter: ';
-    }
-    return 'recruiter is not in the sudoers file. This incident will be reported. (try :sudo hire amine)';
-  }
-  function ext(v,c,arg){
-    c=(c||'').toLowerCase(); const rest=v.replace(/^\S+\s*/,'');
-    if(c==='cv'){try{window.open(t('cv'),'_blank','noopener')}catch(e){} return ">>> open('"+t('cv').split('/').pop()+"')"}
-    if(c==='mail'||c==='email'){try{navigator.clipboard.writeText(EMAIL).then(()=>flash('copied ✓ '+EMAIL),()=>flash(EMAIL))}catch(e){} return EMAIL}
-    if(c==='open'){const k=(arg||'').toLowerCase().replace('app-store','appstore').replace('nest-deck','nest').replace('héros','heros');if(LINKS[k]){try{window.open(LINKS[k],'_blank','noopener')}catch(e){} return 'open → '+LINKS[k]} return 'open: heros · appstore · nest · abdian · github · linkedin'}
-    if(c==='whoami'){termStop();termOpen();typeTerm();return '>>> whoami --json'}
-    if(c==='stats'){stats();return 'stats → terminal'}
-    if(c==='book'){const n=Math.max(1,Math.min(99,parseInt(arg,10)||30));started.add($('#seats'));jump($('#p-heros'));
-      setTimeout(()=>seatRun(n,(got,req)=>flash('>>> book('+req+') → '+got+' confirmed · '+Math.max(0,req-20)+' waitlisted · 0 overbooked')),400);
-      return '>>> await Promise.all(Array.from({length:'+n+'}, register))'}
-    if(c==='qr') return showQr();
-    if(c==='cast') return cast();
-    if(c==='git'){ if((arg||'').toLowerCase()==='log'){gitLog();return 'git log → terminal'} return 'git: try :git log'}
-    if(c==='ls'||c==='ll'){lsCmd();return 'ls → terminal'}
-    if(c==='cat'){catCmd(arg);return 'cat → terminal'}
-    if(c==='top'||c==='htop'){top();return 'top → terminal · q to quit'}
-    if(c==='snake'){snakeStart();return 'snake → terminal · arrows / wasd'}
-    if(c==='sudo') return sudo(rest);
-    if(c==='coffee'){coffee();return 'brewing…'}
-    if(c==='konami') return '↑ ↑ ↓ ↓ ← → ← → B A  (anywhere on the page)';
-    return undefined;
-  }
-
-  /* ---------- go ---------- */
-  boot(()=>{
-    $('.hero').classList.add('ready'); decodeName(); typeStatus(); rotate(); Promise.race([commitsP,new Promise(r=>setTimeout(r,900))]).then(()=>typeTerm());
-    $$('h2.sec,#seats,#tiles,#paint,[data-count],.rv,#logList').forEach(e=>io.observe(e));
-  });
-})();
-</script>
+<script src="assets/js/bureau.js"></script>
+<script src="assets/js/fonds.js"></script>
+<script src="assets/js/transitions.js"></script>
+<script src="assets/js/chrome3d.js"></script>
+<script src="assets/js/projets.js"></script>
+<script src="assets/js/programmes.js"></script>
+<script src="assets/js/dos.js"></script>
+<script src="assets/js/demarrage.js"></script>
 </body>
 </html>

@@ -1,39 +1,51 @@
-# Portfolio — Amine Dahmane
+# Portfolio d'Amine Dahmane
 
-Site statique, un seul fichier, aucune étape de build : un portfolio en forme d'éditeur de code (arborescence, barre d'état vim, ligne de commande).
+https://dhmprog.github.io : un bureau Windows de cybercafé, dans la même direction artistique que le stream. Site statique, sans framework ni étape de build.
+
+## Où changer quoi
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Le portfolio (HTML, CSS et JS dans un seul fichier, aucune dépendance) |
-| `data/experiences.json` | **Tes expériences** — lues par `index.html` au chargement, affichées dans `log.txt` |
-| `admin.html` | Mini CRUD pour gérer `data/experiences.json` (local seulement) |
-| `assets/` | Logo, CV (FR et EN) et `scene3d.js` (Three.js pour `:cv2.depth`, chargé à la demande) |
+| `index.html` | Tous les textes : bienvenue, projets, compétences, contact |
+| `data/experiences.json` | **Tes expériences**, affichées dans la fenêtre « Expérience » |
+| `assets/css/bureau.css` | Couleurs, polices, fenêtres. Les réglages rapides sont tout en haut |
+| `assets/js/fonds.js` | Les fonds d'écran (liste tout en haut) |
+| `assets/js/bureau.js` | Fenêtres, barre des tâches, menu Démarrer, sons, autocollants déjà collés (`DEPART`) |
+| `assets/js/projets.js` | Démos : match à 20 places, touches nest-deck, siège d'avion |
+| `assets/js/programmes.js` | Paint, Game Boy, iPod, Tamagotchi, télé, appareil photo, autocollants, conversation, écran de veille |
+| `assets/js/dos.js` | Commandes de l'invite MS-DOS |
+| `assets/js/transitions.js` | Les trois transitions du stream |
+| `assets/js/chrome3d.js` | Le logo chromé en 3D (Three.js), qui reflète le fond affiché |
+| `assets/js/demarrage.js` | L'écran de démarrage |
 
-### Raccourcis du site
+### Français et anglais
 
-- `j` / `k` : défiler · `g` / `G` : haut / bas · `1`–`5` : sauter à une section
-- `:` ouvre la ligne de commande avec une boîte de suggestions façon IDE : recherche floue (`:cvcan` → `cv2.Canny`), `↑` `↓` pour choisir, `Tab` pour compléter, `Entrée` pour lancer, `Échap` pour fermer. Le panneau de droite décrit la commande sélectionnée.
-- Commandes disponibles : `:theme papier|nuit`, `:lang fr|en`, `:matrix`, `:boom`, `:help`
-- `:help` liste toutes les commandes dans le terminal. Les principales :
-  - **Actions** : `:cv` (ouvre le CV), `:mail` (copie le courriel), `:open heros|appstore|nest|abdian|github|linkedin`, `:qr` (QR code vers le site), `:cast` (envoi simulé vers un Nest Hub)
-  - **Terminal** : `:whoami`, `:stats`, `:book 20` (test de concurrence sur la démo des places), `:git log` (vrais commits via l'API GitHub), `:ls`, `:cat README.md|projects|log.txt|stack.toml|contact.sh`, `:top` (`q` pour quitter)
-  - **Fun** : `:snake` (flèches / WASD / glisser), `:sudo hire amine`, `:coffee`, `:konami` (indice du thème secret ↑↑↓↓←→←→BA), `:matrix`, `:boom`
-- **3D (Three.js)** : `:cv2.depth` transforme la page en nuage de points 3D qu'on fait tourner (glisser, molette, Échap pour fermer). Three.js n'est chargé qu'au premier appel.
-- Commandes OpenCV (`:help cv2`), dont `:cv2.face_detect`, `:cv2.dilate`, `:cv2.erode` : `:cv2.Canny`, `:cv2.Sobel`, `:cv2.GaussianBlur`, `:cv2.threshold`, `:cv2.cvtColor`, `:cv2.bitwise_not`, `:cv2.resize` filtrent toute la page ; `:cv2.detect` encadre les éléments visibles avec des boîtes de détection ; `:cv2.track` suit le curseur ; `:cv2.reset` remet tout. La syntaxe complète marche aussi : `:cv2.Canny(page, 100, 200)`, `:import cv2`.
-- Thème : **papier** (clair) ou **nuit** (sombre). Par défaut, suit le réglage clair/sombre de l'appareil ; un clic sur ☀ / ☾ mémorise le choix.
-- Bouton **FR / EN** en bas à droite (choix mémorisé dans le navigateur)
+Le texte anglais est écrit juste à côté du français : `data-en="..."` dans le HTML, `L('français', 'English')` dans le JavaScript.
+
+### Ajouter un fond d'écran
+
+Mets l'image dans `assets/wallpapers`, puis ajoute une ligne en haut de `assets/js/fonds.js` :
+
+```js
+{ nom: 'Mon fond', en: 'My wallpaper', image: 'mon-fond.jpg' },
+```
+
+Le logo 3D prend ses reflets tout seul. Un visiteur peut aussi ajouter sa propre image depuis la fenêtre « Fonds d'écran » : elle reste dans son navigateur.
+
+### Ajouter un autocollant
+
+Mets l'image détourée (WebP) dans `assets/stickers`, puis ajoute son nom dans `PLANCHE`, dans `assets/js/programmes.js`.
+
+## Raccourcis
+
+- `1` à `5` : bienvenue, projets, expérience, compétences, contact. `Échap` ferme la fenêtre.
+- `:` ouvre l'invite MS-DOS. Tape `aide` pour la liste : `book 30`, `git log`, `cv2 detect`, `fond usma`, `stinger chrome`, `sudo hire amine`...
+- ↑ ↑ ↓ ↓ ← → ← → B A
+- Liens directs : `#projets`, `#heros`, `#nest`, `#abdian`, `#journal`, `#systeme`, `#contact`. Les anciens (`#p-nest`, `#stack`...) marchent encore.
 
 ## Gérer les expériences
 
-`admin.html` n'est **pas** publiée (voir `.gitignore`) : elle n'existe que sur ton PC.
-Lance `npx serve .` dans ce dossier, ouvre `http://localhost:3000/admin.html`, puis :
-
-- **Ajouter / Modifier / Supprimer / ↑↓** : les changements sont gardés en brouillon dans ton navigateur.
-- **Publier sur GitHub** : écrit `data/experiences.json` directement dans le dépôt via l'API GitHub → Pages redéploie en ~1 min.
-  - Une seule fois : *Réglages GitHub* → propriétaire, dépôt, branche, et un **fine-grained token**
-    (GitHub → Settings → Developer settings → Fine-grained tokens → *Only select repositories* : ce dépôt → *Contents : Read and write*).
-  - Le jeton reste dans le `localStorage` de ton navigateur : n'utilise cette page que sur ton ordinateur.
-- **Alternative sans jeton** : *Télécharger JSON* → remplace `data/experiences.json` → `git commit` + `git push`.
+`admin.html` n'est pas en ligne (voir `.gitignore`) : elle n'existe que sur ton PC. Lance `npx serve .` dans ce dossier, ouvre `http://localhost:3000/admin.html`, puis ajoute, modifie ou déplace tes expériences. Elle écrit `data/experiences.json`.
 
 Format d'une expérience :
 
@@ -42,47 +54,23 @@ Format d'une expérience :
   "company": "MTL Héros du Terrain",
   "org": "OBNL montréalais",
   "role": "Développeur",
-  "dates": "Mai 2025 — Présent",
+  "dates": "Mai 2024 - Présent",
   "tags": ["Next.js", "TypeScript"],
   "bullets": ["Une réalisation", "Une autre"],
-  "en": {
-    "org": "Montréal non-profit",
-    "role": "Developer",
-    "dates": "May 2025 - Present",
-    "tags": ["Next.js", "TypeScript"],
-    "bullets": ["An achievement", "Another one"]
-  }
+  "en": { "org": "Montréal non-profit", "role": "Developer", "dates": "May 2024 - Present", "tags": ["Next.js", "TypeScript"], "bullets": ["An achievement", "Another one"] }
 }
 ```
 
-Le bloc `en` est optionnel : il est affiché quand le visiteur choisit **EN** (bouton FR / EN du menu). Un champ absent reprend la version française.
-
-Les autres textes du site (FR et EN) sont dans `index.html`, objet `window.I18N` (clés `fr` et `en`). La session de stage est la clé `session`.
+Le bloc `en` est optionnel : un champ absent reprend la version française.
 
 ## Tester en local
-
-`fetch()` ne marche pas en `file://`, il faut un petit serveur :
 
 ```bash
 npx serve .        # ou : python -m http.server 8000
 ```
 
-## Déployer sur GitHub Pages
+Chaque `git push` sur `main` met le site à jour en une minute environ. L'ancien portfolio (l'éditeur de code) est gardé dans la branche `ancien-portfolio`.
 
-```bash
-git init
-git add .
-git commit -m "Portfolio initial"
-git branch -M main
-gh repo create DHMPROG.github.io --public --source=. --push
-# (sans gh : crée le dépôt sur github.com puis
-#  git remote add origin https://github.com/DHMPROG/DHMPROG.github.io.git && git push -u origin main)
-```
+## Crédits
 
-Puis sur GitHub : **Settings → Pages → Build and deployment → Source : Deploy from a branch → `main` / `(root)` → Save**.
-
-- Dépôt nommé `DHMPROG.github.io` → site à `https://dhmprog.github.io/`
-- Autre nom (ex. `portfolio`) → `https://dhmprog.github.io/portfolio/`
-- Domaine perso : Settings → Pages → *Custom domain*, + un enregistrement DNS `CNAME` vers `dhmprog.github.io`. Coche *Enforce HTTPS*.
-
-Chaque `git push` (ou publication depuis `admin.html`) redéploie automatiquement.
+Three.js et qrcode-generator (licence MIT), Libre Franklin (OFL), police d'interface dérivée de 98.css (MIT).
