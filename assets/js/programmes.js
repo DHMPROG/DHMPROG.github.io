@@ -125,80 +125,52 @@ Fen.programme('serpent', () => appareil({ image: 'game-boy', icone: 'game-boy', 
 
 // ---------- 5. Musique ----------
 // Pour ajouter une chanson : dépose le fichier (MP3, M4A, OGG...) dans assets/musique. Rien à coder, le nom du fichier devient le titre.
-// S'ajoutent ensuite trois morceaux originaux joués en direct par le navigateur.
 const Musique = (() => {
-  // chaque morceau : tempo, basse, accords, mélodie (demi-tons au-dessus de la base, null = silence), batterie
-  const N = null, MORCEAUX = [
-    { nom: 'Colline, 8 h', en: 'Hill, 8 am', bpm: 88, base: 57, voix: 'triangle', nappe: true, accords: [[0, 4, 7, 11], [-3, 0, 4, 7], [5, 9, 12, 16], [7, 11, 14, 17]], melodie: [12, N, 16, N, 19, N, 16, 14, N, 12, N, 7, N, N, 11, N, 12, N, 16, N, 21, N, 19, 16, N, 14, N, 12, N, N, N, N, 17, N, 16, N, 12, N, 9, 12, N, 14, N, 16, N, N, 12, N, 14, N, 11, N, 7, N, 11, 14, N, 17, N, 16, N, 14, N, N], grosse: [0, 8], caisse: [], cymbale: [4, 12] },
-    { nom: 'Poste 07', en: 'Station 07', bpm: 128, base: 52, voix: 'square', accords: [[0, 7, 12], [3, 10, 15], [-4, 3, 8], [-2, 5, 10]], melodie: [12, N, 12, 15, N, 12, N, 10, 12, N, 19, N, 17, N, 15, N, 15, N, 15, 17, N, 15, N, 14, 15, N, 22, N, 20, N, 19, N, 12, N, 12, 15, N, 12, N, 10, 8, N, 15, N, 12, N, 8, N, 10, N, 10, 14, N, 17, N, 14, 22, N, 20, N, 17, N, 14, N], grosse: [0, 4, 8, 12], caisse: [4, 12], cymbale: [2, 6, 10, 14] },
-    { nom: 'Nuit au cyber', en: 'Cybercafé night', bpm: 100, base: 50, voix: 'sawtooth', accords: [[0, 7, 12], [1, 8, 13], [0, 7, 12], [-2, 5, 10]], melodie: [12, 13, 16, N, 17, 16, 13, N, 12, N, N, 13, 12, 10, N, N, 13, 16, 17, N, 19, 17, 16, 13, 16, N, 13, N, 12, N, N, N, 19, N, 20, 19, 17, N, 16, 17, 16, N, 13, N, 12, 13, 16, N, 10, 12, 13, N, 12, N, 10, 8, 10, N, 12, N, 12, N, N, N], grosse: [0, 6, 8], caisse: [3, 11, 14], cymbale: [2, 5, 10, 12] }
-  ];
-  let i = 0, joue = false, pas = 0, prochain = 0, minuterie, sortie, analyse, echo, debut = 0, chargement, relie = false;
-  const DOSSIER = 'assets/musique/', lecteur = new Audio(); lecteur.preload = 'none';
-  const f = n => 440 * Math.pow(2, (n - 69) / 12);
-  function brancher() {
-    const c = Son.contexte(); if (sortie) return c; sortie = c.createGain(); sortie.gain.value = .55; analyse = c.createAnalyser(); analyse.fftSize = 128; analyse.smoothingTimeConstant = .8;
-    echo = c.createDelay(1); const r = c.createGain(), e = c.createGain(); r.gain.value = .34; e.gain.value = .3; echo.connect(r).connect(echo); echo.connect(e).connect(sortie); sortie.connect(analyse).connect(c.destination); return c;
-  }
-  function voix(c, n, t, d, v, type, coupe, versEcho) { const o = c.createOscillator(), g = c.createGain(), q = c.createBiquadFilter(); o.type = type; o.frequency.value = f(n); q.type = 'lowpass'; q.frequency.setValueAtTime(coupe, t); q.frequency.exponentialRampToValueAtTime(Math.max(200, coupe * .35), t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0006, t + d); o.connect(q).connect(g).connect(sortie); if (versEcho) g.connect(echo); o.start(t); o.stop(t + d + .03); }
-  function tambour(c, t, quoi) {
-    const g = c.createGain(); g.connect(sortie);
-    if (quoi === 'grosse') { const o = c.createOscillator(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .12); g.gain.setValueAtTime(.55, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g); o.start(t); o.stop(t + .25); return; }
-    const d = quoi === 'caisse' ? .13 : .04, b = c.createBuffer(1, c.sampleRate * d | 0, c.sampleRate), x = b.getChannelData(0); for (let k = 0; k < x.length; k++) x[k] = Math.random() * 2 - 1; const s = c.createBufferSource(), h = c.createBiquadFilter(); s.buffer = b; h.type = quoi === 'caisse' ? 'bandpass' : 'highpass'; h.frequency.value = quoi === 'caisse' ? 1800 : 7000; g.gain.setValueAtTime(quoi === 'caisse' ? .3 : .1, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(h).connect(g); s.start(t);
-  }
-  function planifier() {
-    const c = Son.ctx, m = MORCEAUX[i], d = 60 / m.bpm / 4; echo.delayTime.value = d * 3;
-    while (prochain < c.currentTime + .15) {
-      const q = pas % 16, a = m.accords[(pas / 16 | 0) % 4], n = m.melodie[pas % m.melodie.length], entree = pas >= 32;
-      if (entree && n !== null) voix(c, m.base + n, prochain, d * (m.nappe ? 5 : 2.6), m.voix === 'triangle' ? .2 : .085, m.voix, m.nappe ? 2600 : 3200, true);
-      if (m.nappe) { if (q === 0) a.forEach(k => voix(c, m.base + k, prochain, d * 17, .05, 'sawtooth', 900)); if (q % 2 === 0) voix(c, m.base + 12 + a[(q / 2) % a.length], prochain, d * 3, .05, 'sine', 4000, true); }
-      else if (q % 4 === 2 || q % 8 === 7) a.forEach(k => voix(c, m.base + k, prochain, d * 1.6, .035, 'square', 1500));
-      if (q % 8 === 0 || q % 8 === 3 || (!m.nappe && q % 8 === 6)) voix(c, m.base + a[0] - 12, prochain, d * 2.6, .2, 'triangle', 900);
-      if (pas >= 16) for (const k of ['grosse', 'caisse', 'cymbale']) if (m[k].includes(q)) tambour(c, prochain, k);
-      prochain += d; pas++;
-    }
-  }
+  const DOSSIER = 'assets/musique/', MORCEAUX = [], lecteur = new Audio(); lecteur.preload = 'none';
+  let i = 0, joue = false, sortie, analyse, chargement, prete = false, relie = false, suite = null;
   const dire = () => dispatchEvent(new CustomEvent('musique'));
+  function brancher() { // le son passe par ici pour animer les barres de l'iPod
+    const c = Son.contexte(); if (relie) return c; relie = true; sortie = c.createGain(); analyse = c.createAnalyser(); analyse.fftSize = 128; analyse.smoothingTimeConstant = .8;
+    sortie.gain.value = .55; c.createMediaElementSource(lecteur).connect(sortie); sortie.connect(analyse).connect(c.destination); return c;
+  }
   function basculer(force) {
-    const v = force ?? !joue; if (v === joue) return joue; joue = v; const m = MORCEAUX[i], c = brancher();
+    const v = force ?? !joue; if (v === joue) return joue;
+    if (v && !MORCEAUX.length) { if (!prete) charger().then(() => MORCEAUX.length && basculer(true)); return false; }
+    joue = v;
     if (joue) {
-      sortie.gain.cancelScheduledValues(0); sortie.gain.value = .55; debut = Date.now();
-      if (m.fichier) {
-        if (!relie) { c.createMediaElementSource(lecteur).connect(sortie); relie = true; }
-        const u = new URL(m.fichier, location.href).href; if (lecteur.src !== u) lecteur.src = u;
-        lecteur.play().catch(e => { if (e.name === 'NotAllowedError') { joue = false; dire(); } });
-      } else { prochain = c.currentTime + .08; minuterie = setInterval(planifier, 40); }
-    } else { clearInterval(minuterie); lecteur.pause(); sortie.gain.setTargetAtTime(0, c.currentTime, .05); }
+      brancher(); const u = new URL(MORCEAUX[i].fichier, location.href).href; if (lecteur.src !== u) lecteur.src = u;
+      lecteur.play().catch(e => { if (e.name === 'NotAllowedError') { joue = false; dire(); } });
+    } else lecteur.pause();
     dire(); return joue;
   }
-  let suite;
-  function aller(n) { const j = joue || !!suite; clearTimeout(suite); suite = null; if (joue) basculer(false); i = (n + MORCEAUX.length) % MORCEAUX.length; pas = 0; if (lecteur.src) lecteur.currentTime = 0; if (j) suite = setTimeout(() => { suite = null; basculer(true); }, 180); dire(); }
+  function aller(n) {
+    if (!MORCEAUX.length) return; const j = joue || !!suite; clearTimeout(suite); suite = null; if (joue) basculer(false);
+    i = (n + MORCEAUX.length) % MORCEAUX.length; if (lecteur.src) lecteur.currentTime = 0; if (j) suite = setTimeout(() => { suite = null; basculer(true); }, 120); dire();
+  }
   lecteur.addEventListener('ended', () => aller(i + 1));
   lecteur.addEventListener('timeupdate', () => dispatchEvent(new CustomEvent('minutage')));
   lecteur.addEventListener('error', () => { // fichier illisible ou pas encore en ligne : on le retire de la liste
-    const m = MORCEAUX[i]; if (!m.fichier || !joue) return; joue = false; MORCEAUX.splice(i, 1); i %= MORCEAUX.length; dire();
+    if (!joue) return; joue = false; const m = MORCEAUX.splice(i, 1)[0]; i = MORCEAUX.length ? i % MORCEAUX.length : 0; dire();
     bulle({ image: 'assets/icones/ipod.png', titre: m.nom, texte: L('Ce morceau ne peut pas être lu.', 'This track cannot be played.') });
   });
-  // les chansons du dossier : GitHub donne la liste ; s'il ne répond pas, on prend la dernière connue
+  // GitHub donne la liste du dossier. S'il ne répond pas : la dernière liste connue, ou celle-ci pour un nouveau visiteur.
+  const SECOURS = ['Cheb Zizou - Nifi Wala Autoroute.mp3', 'El Hachemi Guerouabi - Seblek ya omri.mp3', 'Erouach tchouf les milanais - Ouled El Hamra.mp3', 'Ouled El Bahdja - Usma waara.mp3'];
   const titre = n => n.replace(/\.\w+$/, '').replace(/^\d{2}\s*[-._]\s*/, '').replace(/_/g, ' ').trim();
-  const charger = () => chargement = chargement || fetch('https://api.github.com/repos/DHMPROG/DHMPROG.github.io/contents/assets/musique')
-    .then(r => r.ok ? r.json() : Promise.reject()).then(l => { const n = l.map(x => x.name).filter(x => /\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(x)); memoire.garder('chansons', n); return n; })
-    .catch(() => memoire.lire('chansons', [])).then(l => {
-      l.sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })); MORCEAUX.unshift(...l.map(n => ({ nom: titre(n), en: titre(n), fichier: DOSSIER + encodeURIComponent(n) })));
-      if (joue || suite || i) i += l.length; dire();
-    });
+  const charger = () => chargement = chargement || fetch('https://api.github.com/repos/DHMPROG/DHMPROG.github.io/contents/assets/musique').then(r => r.ok ? r.json() : Promise.reject())
+    .then(l => { const n = l.map(x => x.name).filter(x => /\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(x)); memoire.garder('chansons', n); return n; }).catch(() => memoire.lire('chansons', SECOURS))
+    .then(l => { l.sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })); MORCEAUX.push(...l.map(n => ({ nom: titre(n), fichier: DOSSIER + encodeURIComponent(n) }))); prete = true; dire(); });
   setTimeout(charger, 2500);
-  return { MORCEAUX, basculer, aller, charger, lecteur, get i() { return i; }, get joue() { return joue; }, get debut() { return debut; }, spectre(t) { analyse?.getByteFrequencyData(t); } };
+  return { MORCEAUX, basculer, aller, charger, lecteur, get i() { return i; }, get joue() { return joue; }, get prete() { return prete; }, spectre(t) { analyse?.getByteFrequencyData(t); } };
 })();
 Fen.programme('ipod', () => appareil({ image: 'ipod', icone: 'ipod', titre: 'Musique', en: 'Music', l: 24, ra: 779 / 1234, e: [7.4, 4.9, 84.6, 42.6], ecran: '<div class="ipod-ecran"><header>DHM</header><ul></ul><canvas width="164" height="60"></canvas><footer></footer></div>',
   zones: [[49.9, 57.7, 20, 7, 'menu', 'Morceau au hasard', 'Random track'], [25.5, 72.6, 13, 12, 'avant', 'Précédent', 'Previous'], [74.3, 72.6, 13, 12, 'apres', 'Suivant', 'Next'], [49.9, 88.2, 20, 7, 'lecture', 'Lecture ou pause', 'Play or pause'], [49.9, 73.1, 23.6, 15, 'centre', 'Lecture ou pause', 'Play or pause']] }), f => {
   const e = $('.ecran-app', f), x = $('canvas', f).getContext('2d'), t = new Uint8Array(64), M = Musique;
   const temps = s => isFinite(s) ? (s / 60 | 0) + ':' + String(s % 60 | 0).padStart(2, '0') : '-:--';
-  const pied = () => { const m = M.MORCEAUX[M.i]; $('footer', f).textContent = !M.joue ? L('Appuie au centre', 'Press the center') : m.fichier ? temps(M.lecteur.currentTime) + ' / ' + temps(M.lecteur.duration) : L('Joué en direct par ton navigateur', 'Played live by your browser'); };
-  const maj = () => { $('ul', f).innerHTML = M.MORCEAUX.map((m, k) => `<li class="${k === M.i ? 'la' : ''}"><span>${echappe(L(m.nom, m.en))}</span><span>${k === M.i && M.joue ? '♫' : ''}</span></li>`).join('');
+  const pied = () => { $('footer', f).textContent = M.joue ? temps(M.lecteur.currentTime) + ' / ' + temps(M.lecteur.duration) : M.MORCEAUX.length ? L('Appuie au centre', 'Press the center') : M.prete ? L('Aucune chanson pour l\'instant', 'No songs yet') : L('Chargement...', 'Loading...'); };
+  const maj = () => { $('ul', f).innerHTML = M.MORCEAUX.map((m, k) => `<li class="${k === M.i ? 'la' : ''}"><span>${echappe(m.nom)}</span><span>${k === M.i && M.joue ? '♫' : ''}</span></li>`).join('');
     const u = $('ul', f), li = $('.la', u); if (li) { const h = li.offsetTop - u.offsetTop; if (h < u.scrollTop) u.scrollTop = h; else if (h + li.offsetHeight > u.scrollTop + u.clientHeight) u.scrollTop = h + li.offsetHeight - u.clientHeight; } pied(); };
   const taille = () => e.style.setProperty('--u', e.clientWidth / 15.5 + 'px'); new ResizeObserver(taille).observe(e); taille();
-  zone(f, 'avant').onclick = () => M.aller(M.i - 1); zone(f, 'apres').onclick = () => M.aller(M.i + 1); zone(f, 'lecture').onclick = zone(f, 'centre').onclick = () => M.basculer(); zone(f, 'menu').onclick = () => M.aller(M.i + 1 + (Math.random() * (M.MORCEAUX.length - 1) | 0));
+  zone(f, 'avant').onclick = () => M.aller(M.i - 1); zone(f, 'apres').onclick = () => M.aller(M.i + 1); zone(f, 'lecture').onclick = zone(f, 'centre').onclick = () => M.basculer(); zone(f, 'menu').onclick = () => M.aller(M.i + 1 + (Math.random() * Math.max(1, M.MORCEAUX.length - 1) | 0));
   $('ul', f).onclick = q => { const k = $$('li', f).indexOf(q.target.closest('li')); if (k < 0) return; if (k === M.i) return M.basculer(); const j = M.joue; M.aller(k); if (!j) M.basculer(true); };
   M.charger(); addEventListener('minutage', () => { if (f.classList.contains('ouverte')) pied(); });
   addEventListener('musique', maj); addEventListener('langue', maj); maj();
