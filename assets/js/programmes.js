@@ -154,7 +154,7 @@ const Musique = (() => {
     bulle({ image: 'assets/icones/ipod.png', titre: m.nom, texte: L('Ce morceau ne peut pas être lu.', 'This track cannot be played.') });
   });
   // GitHub donne la liste du dossier. S'il ne répond pas : la dernière liste connue, ou celle-ci pour un nouveau visiteur.
-  const SECOURS = ['Cheb Zizou - Nifi Wala Autoroute.mp3', 'El Hachemi Guerouabi - Seblek ya omri.mp3', 'Erouach tchouf les milanais - Ouled El Hamra.mp3', 'Ouled El Bahdja - Usma waara.mp3'];
+  const SECOURS = ['Cheb Zizou - Nifi Wala Autoroute.mp3', 'El Hachemi Guerouabi - El Bareh.mp3', 'Erouach tchouf les milanais - Ouled El Hamra.mp3', 'Ouled El Bahdja - Usma waara.mp3', 'Taaref EL Code - SAM DEX FEAT KING MC  FIFO DIRTY 16  INTIK PROD.mp3'];
   const titre = n => n.replace(/\.\w+$/, '').replace(/^\d{2}\s*[-._]\s*/, '').replace(/_/g, ' ').trim();
   const charger = () => chargement = chargement || fetch('https://api.github.com/repos/DHMPROG/DHMPROG.github.io/contents/assets/musique').then(r => r.ok ? r.json() : Promise.reject())
     .then(l => { const n = l.map(x => x.name).filter(x => /\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(x)); memoire.garder('chansons', n); return n; }).catch(() => memoire.lire('chansons', SECOURS))
