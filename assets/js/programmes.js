@@ -123,7 +123,9 @@ Fen.programme('serpent', () => appareil({ image: 'game-boy', icone: 'game-boy', 
   setInterval(() => { tic++; if (etat === 'titre' && f.classList.contains('ouverte')) dessiner(); }, 600); document.fonts.load('16px "VGA DOS"').then(dessiner); f.addEventListener('ferme', () => { if (etat === 'jeu') { etat = 'titre'; clearInterval(horloge_); } });
 });
 
-// ---------- 5. Musique : trois morceaux originaux joués en direct par le navigateur ----------
+// ---------- 5. Musique ----------
+// Pour ajouter une chanson : dépose le fichier (MP3, M4A, OGG...) dans assets/musique. Rien à coder, le nom du fichier devient le titre.
+// S'ajoutent ensuite trois morceaux originaux joués en direct par le navigateur.
 const Musique = (() => {
   // chaque morceau : tempo, basse, accords, mélodie (demi-tons au-dessus de la base, null = silence), batterie
   const N = null, MORCEAUX = [
@@ -131,7 +133,8 @@ const Musique = (() => {
     { nom: 'Poste 07', en: 'Station 07', bpm: 128, base: 52, voix: 'square', accords: [[0, 7, 12], [3, 10, 15], [-4, 3, 8], [-2, 5, 10]], melodie: [12, N, 12, 15, N, 12, N, 10, 12, N, 19, N, 17, N, 15, N, 15, N, 15, 17, N, 15, N, 14, 15, N, 22, N, 20, N, 19, N, 12, N, 12, 15, N, 12, N, 10, 8, N, 15, N, 12, N, 8, N, 10, N, 10, 14, N, 17, N, 14, 22, N, 20, N, 17, N, 14, N], grosse: [0, 4, 8, 12], caisse: [4, 12], cymbale: [2, 6, 10, 14] },
     { nom: 'Nuit au cyber', en: 'Cybercafé night', bpm: 100, base: 50, voix: 'sawtooth', accords: [[0, 7, 12], [1, 8, 13], [0, 7, 12], [-2, 5, 10]], melodie: [12, 13, 16, N, 17, 16, 13, N, 12, N, N, 13, 12, 10, N, N, 13, 16, 17, N, 19, 17, 16, 13, 16, N, 13, N, 12, N, N, N, 19, N, 20, 19, 17, N, 16, 17, 16, N, 13, N, 12, 13, 16, N, 10, 12, 13, N, 12, N, 10, 8, 10, N, 12, N, 12, N, N, N], grosse: [0, 6, 8], caisse: [3, 11, 14], cymbale: [2, 5, 10, 12] }
   ];
-  let i = 0, joue = false, pas = 0, prochain = 0, minuterie, sortie, analyse, echo, debut = 0;
+  let i = 0, joue = false, pas = 0, prochain = 0, minuterie, sortie, analyse, echo, debut = 0, chargement, relie = false;
+  const DOSSIER = 'assets/musique/', lecteur = new Audio(); lecteur.preload = 'none';
   const f = n => 440 * Math.pow(2, (n - 69) / 12);
   function brancher() {
     const c = Son.contexte(); if (sortie) return c; sortie = c.createGain(); sortie.gain.value = .55; analyse = c.createAnalyser(); analyse.fftSize = 128; analyse.smoothingTimeConstant = .8;
@@ -156,16 +159,48 @@ const Musique = (() => {
     }
   }
   const dire = () => dispatchEvent(new CustomEvent('musique'));
-  function basculer(force) { const v = force ?? !joue; if (v === joue) return joue; joue = v; if (joue) { const c = brancher(); sortie.gain.cancelScheduledValues(0); sortie.gain.value = .55; prochain = c.currentTime + .08; debut = Date.now(); minuterie = setInterval(planifier, 40); } else { clearInterval(minuterie); sortie.gain.setTargetAtTime(0, Son.ctx.currentTime, .05); } dire(); return joue; }
-  function aller(n) { const j = joue; if (j) basculer(false); i = (n + MORCEAUX.length) % MORCEAUX.length; pas = 0; if (j) setTimeout(() => basculer(true), 180); dire(); }
-  return { MORCEAUX, basculer, aller, get i() { return i; }, get joue() { return joue; }, get debut() { return debut; }, spectre(t) { analyse?.getByteFrequencyData(t); } };
+  function basculer(force) {
+    const v = force ?? !joue; if (v === joue) return joue; joue = v; const m = MORCEAUX[i], c = brancher();
+    if (joue) {
+      sortie.gain.cancelScheduledValues(0); sortie.gain.value = .55; debut = Date.now();
+      if (m.fichier) {
+        if (!relie) { c.createMediaElementSource(lecteur).connect(sortie); relie = true; }
+        const u = new URL(m.fichier, location.href).href; if (lecteur.src !== u) lecteur.src = u;
+        lecteur.play().catch(e => { if (e.name === 'NotAllowedError') { joue = false; dire(); } });
+      } else { prochain = c.currentTime + .08; minuterie = setInterval(planifier, 40); }
+    } else { clearInterval(minuterie); lecteur.pause(); sortie.gain.setTargetAtTime(0, c.currentTime, .05); }
+    dire(); return joue;
+  }
+  let suite;
+  function aller(n) { const j = joue || !!suite; clearTimeout(suite); suite = null; if (joue) basculer(false); i = (n + MORCEAUX.length) % MORCEAUX.length; pas = 0; if (lecteur.src) lecteur.currentTime = 0; if (j) suite = setTimeout(() => { suite = null; basculer(true); }, 180); dire(); }
+  lecteur.addEventListener('ended', () => aller(i + 1));
+  lecteur.addEventListener('timeupdate', () => dispatchEvent(new CustomEvent('minutage')));
+  lecteur.addEventListener('error', () => { // fichier illisible ou pas encore en ligne : on le retire de la liste
+    const m = MORCEAUX[i]; if (!m.fichier || !joue) return; joue = false; MORCEAUX.splice(i, 1); i %= MORCEAUX.length; dire();
+    bulle({ image: 'assets/icones/ipod.png', titre: m.nom, texte: L('Ce morceau ne peut pas être lu.', 'This track cannot be played.') });
+  });
+  // les chansons du dossier : GitHub donne la liste ; s'il ne répond pas, on prend la dernière connue
+  const titre = n => n.replace(/\.\w+$/, '').replace(/^\d{2}\s*[-._]\s*/, '').replace(/_/g, ' ').trim();
+  const charger = () => chargement = chargement || fetch('https://api.github.com/repos/DHMPROG/DHMPROG.github.io/contents/assets/musique')
+    .then(r => r.ok ? r.json() : Promise.reject()).then(l => { const n = l.map(x => x.name).filter(x => /\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(x)); memoire.garder('chansons', n); return n; })
+    .catch(() => memoire.lire('chansons', [])).then(l => {
+      l.sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })); MORCEAUX.unshift(...l.map(n => ({ nom: titre(n), en: titre(n), fichier: DOSSIER + encodeURIComponent(n) })));
+      if (joue || suite || i) i += l.length; dire();
+    });
+  setTimeout(charger, 2500);
+  return { MORCEAUX, basculer, aller, charger, lecteur, get i() { return i; }, get joue() { return joue; }, get debut() { return debut; }, spectre(t) { analyse?.getByteFrequencyData(t); } };
 })();
 Fen.programme('ipod', () => appareil({ image: 'ipod', icone: 'ipod', titre: 'Musique', en: 'Music', l: 24, ra: 779 / 1234, e: [7.4, 4.9, 84.6, 42.6], ecran: '<div class="ipod-ecran"><header>DHM</header><ul></ul><canvas width="164" height="60"></canvas><footer></footer></div>',
   zones: [[49.9, 57.7, 20, 7, 'menu', 'Morceau au hasard', 'Random track'], [25.5, 72.6, 13, 12, 'avant', 'Précédent', 'Previous'], [74.3, 72.6, 13, 12, 'apres', 'Suivant', 'Next'], [49.9, 88.2, 20, 7, 'lecture', 'Lecture ou pause', 'Play or pause'], [49.9, 73.1, 23.6, 15, 'centre', 'Lecture ou pause', 'Play or pause']] }), f => {
   const e = $('.ecran-app', f), x = $('canvas', f).getContext('2d'), t = new Uint8Array(64), M = Musique;
-  const maj = () => { $('ul', f).innerHTML = M.MORCEAUX.map((m, k) => `<li class="${k === M.i ? 'la' : ''}"><span>${L(m.nom, m.en)}</span><span>${k === M.i && M.joue ? '♫' : ''}</span></li>`).join(''); $('footer', f).textContent = M.joue ? L('Joué en direct par ton navigateur', 'Played live by your browser') : L('Appuie au centre', 'Press the center'); };
+  const temps = s => isFinite(s) ? (s / 60 | 0) + ':' + String(s % 60 | 0).padStart(2, '0') : '-:--';
+  const pied = () => { const m = M.MORCEAUX[M.i]; $('footer', f).textContent = !M.joue ? L('Appuie au centre', 'Press the center') : m.fichier ? temps(M.lecteur.currentTime) + ' / ' + temps(M.lecteur.duration) : L('Joué en direct par ton navigateur', 'Played live by your browser'); };
+  const maj = () => { $('ul', f).innerHTML = M.MORCEAUX.map((m, k) => `<li class="${k === M.i ? 'la' : ''}"><span>${echappe(L(m.nom, m.en))}</span><span>${k === M.i && M.joue ? '♫' : ''}</span></li>`).join('');
+    const u = $('ul', f), li = $('.la', u); if (li) { const h = li.offsetTop - u.offsetTop; if (h < u.scrollTop) u.scrollTop = h; else if (h + li.offsetHeight > u.scrollTop + u.clientHeight) u.scrollTop = h + li.offsetHeight - u.clientHeight; } pied(); };
   const taille = () => e.style.setProperty('--u', e.clientWidth / 15.5 + 'px'); new ResizeObserver(taille).observe(e); taille();
-  zone(f, 'avant').onclick = () => M.aller(M.i - 1); zone(f, 'apres').onclick = () => M.aller(M.i + 1); zone(f, 'lecture').onclick = zone(f, 'centre').onclick = () => M.basculer(); zone(f, 'menu').onclick = () => M.aller(M.i + 1 + (Math.random() * 2 | 0));
+  zone(f, 'avant').onclick = () => M.aller(M.i - 1); zone(f, 'apres').onclick = () => M.aller(M.i + 1); zone(f, 'lecture').onclick = zone(f, 'centre').onclick = () => M.basculer(); zone(f, 'menu').onclick = () => M.aller(M.i + 1 + (Math.random() * (M.MORCEAUX.length - 1) | 0));
+  $('ul', f).onclick = q => { const k = $$('li', f).indexOf(q.target.closest('li')); if (k < 0) return; if (k === M.i) return M.basculer(); const j = M.joue; M.aller(k); if (!j) M.basculer(true); };
+  M.charger(); addEventListener('minutage', () => { if (f.classList.contains('ouverte')) pied(); });
   addEventListener('musique', maj); addEventListener('langue', maj); maj();
   (function dessine() { requestAnimationFrame(dessine); if (!f.classList.contains('ouverte')) return; x.clearRect(0, 0, 164, 60); if (M.joue) M.spectre(t); else t.fill(0); for (let k = 0; k < 20; k++) { const h = Math.max(2, t[k * 2 + 1] / 255 * 54); x.fillStyle = '#1f66d8'; for (let y = 0; y < h; y += 4) x.fillRect(4 + k * 8, 56 - y, 6, 3); } })();
 });

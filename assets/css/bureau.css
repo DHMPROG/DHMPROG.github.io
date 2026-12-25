@@ -350,7 +350,10 @@ html:not(.js) #icones { position: static; display: flex; flex-wrap: wrap; justif
 /* iPod */
 .ipod-ecran { height: 100%; background: linear-gradient(#fff, #e6eefb); color: #111; font: 400 calc(var(--u) * 1)/1.25 var(--ui); display: flex; flex-direction: column; }
 .ipod-ecran header { background: linear-gradient(#f6f9ff, #bcd0ee); text-align: center; font-weight: 700; padding: .25em; box-shadow: 0 .1rem #7f97bd; }
-.ipod-ecran li { padding: .35em .7em; display: flex; justify-content: space-between; }
+.ipod-ecran ul { flex: none; max-height: 5.85em; overflow: hidden auto; touch-action: pan-y; scrollbar-width: none; }
+.ipod-ecran ul::-webkit-scrollbar { display: none; }
+.ipod-ecran li { padding: .35em .7em; display: flex; justify-content: space-between; gap: .5em; cursor: var(--main); }
+.ipod-ecran li span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ipod-ecran li.la { background: linear-gradient(#5aa2f7, #1f66d8); color: #fff; }
 .ipod-ecran canvas { flex: 1; min-height: 0; }
 .ipod-ecran footer { padding: .3em .7em; }

@@ -185,7 +185,9 @@ function glisser(poignee, { debut, bouge, fin, quand }) {
     if (e.button || (quand && !quand(e))) return;
     const x = e.clientX, y = e.clientY; let o, parti = false;
     const mv = ev => { if (ev.pointerId !== e.pointerId) return; const dx = ev.clientX - x, dy = ev.clientY - y; if (!parti && Math.hypot(dx, dy) < 4) return; if (!parti) { parti = true; o = debut(e); const f = poignee.closest('.fen'); if (f) f._bouge = true; } bouge(o, dx, dy, ev); };
-    const up = ev => { if (ev.pointerId !== e.pointerId) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); fin?.(parti, ev, o); };
+    const up = ev => { if (ev.pointerId !== e.pointerId) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+      if (parti) { const non = c => { c.stopPropagation(); c.preventDefault(); }; addEventListener('click', non, { capture: true, once: true }); setTimeout(() => removeEventListener('click', non, true), 0); } // glisser n'est pas cliquer
+      fin?.(parti, ev, o); };
     addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   });
 }

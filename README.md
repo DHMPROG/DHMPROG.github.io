@@ -32,6 +32,10 @@ Mets l'image dans `assets/wallpapers`, puis ajoute une ligne en haut de `assets/
 
 Le logo 3D prend ses reflets tout seul. Un visiteur peut aussi ajouter sa propre image depuis la fenêtre « Fonds d'écran » : elle reste dans son navigateur.
 
+### Ajouter une chanson
+
+Dépose le fichier (MP3, M4A, OGG, WAV ou FLAC) dans `assets/musique`. Rien à coder : l'iPod lit le dossier et le nom du fichier devient le titre (`Artiste - Titre.mp3`). Pour choisir l'ordre, commence par un numéro à deux chiffres : `01 - Titre.mp3`. Il n'est pas affiché.
+
 ### Ajouter un autocollant
 
 Mets l'image détourée (WebP) dans `assets/stickers`, puis ajoute son nom dans `PLANCHE`, dans `assets/js/programmes.js`.

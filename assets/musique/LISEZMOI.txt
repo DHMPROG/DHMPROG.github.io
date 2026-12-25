@@ -1,0 +1,5 @@
+Dépose tes chansons ici (MP3, M4A, OGG, WAV ou FLAC, moins de 25 Mo par la page GitHub).
+Elles apparaissent toutes seules dans l'iPod du site, environ une minute après.
+
+Le nom du fichier devient le titre : Artiste - Titre.mp3
+Pour choisir l'ordre : 01 - Titre.mp3, 02 - Autre titre.mp3 (le numéro n'est pas affiché).
